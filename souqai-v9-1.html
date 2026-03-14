@@ -1,0 +1,1887 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" id="R">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="SOUQAI — ابحث وقارن أسعار Amazon وAliExpress بالذكاء الاصطناعي">
+<title>SOUQAI — أفضل أسعار Amazon & AliExpress</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800;900&family=Bebas+Neue&family=Noto+Color+Emoji&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07060a;--sur:#0f0e13;--card:#141218;--bor:#1e1b28;
+  --txt:#f4f0ff;--mut:#6b6580;--fnt:#19172080;
+  --amz:#f5a623;--amz2:#d4881a;--amzg:rgba(245,166,35,.1);
+  --ali:#ff4455;--ali2:#cc2233;--alig:rgba(255,68,85,.09);
+  --grn:#22d45e;--grng:rgba(34,212,94,.1);
+  --pur:#8b5cf6;--purg:rgba(139,92,246,.1);
+  --gold:#ffd700;--silver:#c0c0c0;--bronze:#cd7f32;
+  --r:12px;--r-lg:18px;--sh:0 8px 40px rgba(0,0,0,.6);
+  --sh-amz:0 4px 20px rgba(245,166,35,.2);
+  --sh-ali:0 4px 20px rgba(255,68,85,.2);
+  --grd-amz:linear-gradient(135deg,#f5a623,#d4881a);
+  --grd-ali:linear-gradient(135deg,#ff4455,#cc2233);
+  --grd-pur:linear-gradient(135deg,#8b5cf6,#6d28d9);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;font-size:15px;}
+body{background:var(--bg);color:var(--txt);font-family:'Tajawal','Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji','Android Emoji',sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+.emoji-font,button,.ann-track span,.qtag,.ti-ic,.acard-ic,.cinfo-ic,.sh,.pb,.mb,.feat-tab,.soc-big,.csoc,.fsoc,.soc-btn,.ugc-btn,.empty-btn,.cart-co,.hcard-cta,.hero-form button,.ai-btn,.promo-btn,.sort-btn,.pf-btn,.sb-refresh,.modal-submit,.cf-submit,.m-submit,.sl-btn{font-family:'Tajawal','Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji','Android Emoji',sans-serif;}
+::-webkit-scrollbar{width:4px;}::-webkit-scrollbar-thumb{background:var(--bor);border-radius:4px;}
+a{text-decoration:none;color:inherit;}
+button{cursor:pointer;font-family:inherit;border:none;}
+img{max-width:100%;display:block;}
+
+/* ═══ PAGES ═══ */
+.page{display:none;min-height:100vh;}
+.page.active{display:block;}
+
+/* ═══ ANN BAR ═══ */
+.ann{background:linear-gradient(90deg,var(--amz),#e06800,var(--ali));color:#000;font-size:12px;font-weight:800;padding:8px 0;overflow:hidden;white-space:nowrap;}
+.ann-track{display:inline-flex;gap:60px;animation:ticker 28s linear infinite;}
+@keyframes ticker{to{transform:translateX(-50%)}}
+
+/* ═══ NAV ═══ */
+nav{position:sticky;top:0;z-index:500;height:64px;background:rgba(7,6,10,.97);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-bottom:1px solid var(--bor);display:flex;align-items:center;padding:0 24px;gap:12px;}
+.nav-logo{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:4px;color:var(--amz);cursor:pointer;flex-shrink:0;transition:.2s;}
+.nav-logo:hover{opacity:.85;}
+.nav-logo b{color:var(--txt);}
+.nav-search{flex:1;max-width:520px;display:flex;background:var(--sur);border:1.5px solid var(--bor);border-radius:40px;overflow:hidden;transition:.25s;}
+.nav-search:focus-within{border-color:var(--amz);box-shadow:0 0 0 3px var(--amzg);}
+.nav-search input{flex:1;background:none;border:none;padding:10px 18px;color:var(--txt);font-family:inherit;font-size:13px;outline:none;}
+.nav-search input::placeholder{color:var(--mut);}
+.nav-search button{background:var(--grd-amz);border:none;padding:0 20px;font-size:16px;color:#000;transition:.2s;font-weight:800;}
+.nav-search button:hover{opacity:.9;}
+.nav-end{display:flex;align-items:center;gap:8px;margin-right:auto;}
+[dir=ltr] .nav-end{margin-right:0;margin-left:auto;}
+.nav-links{display:flex;gap:2px;}
+.nav-link{background:none;border:none;color:var(--mut);padding:7px 12px;font-size:12px;font-weight:700;border-radius:8px;transition:.2s;letter-spacing:.3px;}
+.nav-link:hover,.nav-link.active{color:var(--txt);background:rgba(255,255,255,.06);}
+.nav-link.active{color:var(--amz);}
+.nav-soc{display:flex;gap:5px;}
+.soc-btn{width:34px;height:34px;border-radius:9px;border:1.5px solid var(--bor);background:var(--sur);display:flex;align-items:center;justify-content:center;font-size:14px;transition:.2s;color:var(--mut);}
+.soc-btn:hover{border-color:var(--amz);background:var(--amzg);transform:translateY(-1px);}
+.btn-lang{background:var(--sur);border:1.5px solid var(--bor);color:var(--mut);padding:6px 12px;font-size:11px;font-weight:800;letter-spacing:1.5px;border-radius:8px;transition:.2s;}
+.btn-lang:hover{border-color:var(--amz);color:var(--amz);}
+.btn-login{background:var(--sur);border:1.5px solid var(--pur);color:var(--pur);padding:7px 16px;font-size:12px;font-weight:800;border-radius:8px;transition:.2s;display:flex;align-items:center;gap:6px;white-space:nowrap;}
+.btn-login:hover{background:var(--purg);transform:translateY(-1px);}
+.btn-cart{position:relative;background:var(--grd-amz);width:40px;height:40px;border-radius:10px;font-size:18px;display:flex;align-items:center;justify-content:center;transition:.2s;flex-shrink:0;box-shadow:var(--sh-amz);}
+.btn-cart:hover{opacity:.9;transform:scale(1.05);}
+.cart-n{position:absolute;top:-5px;right:-5px;background:var(--ali);color:#fff;width:18px;height:18px;border-radius:50%;font-size:9px;font-weight:900;display:flex;align-items:center;justify-content:center;border:2px solid var(--bg);}
+[dir=rtl] .cart-n{right:auto;left:-5px;}
+
+/* ═══ HOME PAGE ═══ */
+/* HERO */
+.hero{padding:64px 56px;display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;position:relative;overflow:hidden;min-height:88vh;}
+.hero-orb{position:absolute;border-radius:50%;pointer-events:none;}
+.orb1{width:700px;height:700px;background:radial-gradient(circle,rgba(245,166,35,.07),transparent 60%);top:-200px;right:-150px;}
+.orb2{width:500px;height:500px;background:radial-gradient(circle,rgba(139,92,246,.06),transparent 60%);bottom:-150px;left:-100px;}.orb3{width:300px;height:300px;background:radial-gradient(circle,rgba(255,68,85,.04),transparent 60%);top:30%;left:40%;}
+.hero-left{position:relative;z-index:2;}
+.hero-pills{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:18px;}
+.pill{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);padding:5px 13px;border-radius:20px;font-size:11px;color:var(--mut);font-weight:600;backdrop-filter:blur(8px);}
+.pill-dot{width:6px;height:6px;border-radius:50%;}
+.pulse{animation:pulse 2s infinite;}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(34,197,94,.5)}70%{box-shadow:0 0 0 6px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.hero-h1{font-size:clamp(38px,4.8vw,72px);font-weight:900;line-height:1.05;margin-bottom:18px;letter-spacing:-1px;}
+.hero-h1 .hi{background:var(--grd-amz);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero-desc{font-size:15px;color:var(--mut);line-height:1.85;max-width:460px;margin-bottom:28px;}
+.hero-form{display:flex;gap:6px;background:rgba(255,255,255,.04);border:1.5px solid rgba(255,255,255,.1);border-radius:14px;padding:5px;margin-bottom:16px;transition:.25s;backdrop-filter:blur(12px);}
+.hero-form:focus-within{border-color:var(--amz);box-shadow:0 0 0 4px var(--amzg);}
+.hero-form input{flex:1;background:none;border:none;color:var(--txt);font-family:inherit;font-size:14px;padding:10px 14px;outline:none;}
+.hero-form input::placeholder{color:var(--mut);}
+.hero-form button{background:var(--grd-amz);border:none;border-radius:10px;color:#000;font-family:inherit;font-size:13px;font-weight:900;padding:11px 24px;display:flex;align-items:center;gap:7px;transition:.2s;white-space:nowrap;box-shadow:var(--sh-amz);}
+.hero-form button:hover{opacity:.9;transform:scale(1.02);}
+.hero-form button:disabled{opacity:.6;cursor:not-allowed;}
+.qtags{display:flex;gap:7px;flex-wrap:wrap;}
+.qtag{background:var(--sur);border:1.5px solid var(--bor);color:var(--mut);padding:5px 12px;border-radius:20px;font-size:12px;font-weight:600;transition:.2s;}
+.qtag:hover{border-color:var(--amz);color:var(--amz);background:var(--amzg);}
+
+/* HERO CARD */
+.hero-right{position:relative;z-index:2;}
+.hcard{background:linear-gradient(135deg,rgba(20,18,24,.95),rgba(14,12,18,.95));border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:28px;box-shadow:0 24px 80px rgba(0,0,0,.6);position:relative;overflow:hidden;backdrop-filter:blur(20px);}
+.hcard::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--amz),var(--pur),var(--ali));}
+.hcard-live{display:flex;align-items:center;gap:8px;margin-bottom:18px;}
+.live-badge{display:flex;align-items:center;gap:6px;background:var(--grng);border:1px solid rgba(34,197,94,.2);border-radius:20px;padding:4px 11px;}
+.live-dot{width:6px;height:6px;border-radius:50%;background:var(--grn);animation:pulse 2s infinite;}
+.live-txt{font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--grn);}
+.hcard-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;}
+.stat{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:14px;text-align:center;transition:.2s;}.stat:hover{border-color:rgba(245,166,35,.3);background:var(--amzg);}
+.stat-n{font-family:'Bebas Neue',sans-serif;font-size:30px;letter-spacing:1px;line-height:1;}
+.stat-l{font-size:10px;color:var(--mut);margin-top:2px;}
+.cmp-rows{display:flex;flex-direction:column;gap:8px;margin-bottom:16px;}
+.crow{display:flex;align-items:center;gap:10px;background:var(--sur);border:1px solid var(--bor);border-radius:9px;padding:11px 13px;}
+.crow.best{border-color:rgba(34,197,94,.3);}
+.crow-tag{font-size:10px;font-weight:900;padding:3px 8px;border-radius:5px;letter-spacing:.5px;}
+.logo-a{background:var(--amz);color:#000;}.logo-e{background:var(--ali);color:#fff;}
+.crow-info{flex:1;}.crow-nm{font-size:10px;color:var(--mut);}.crow-pr{font-size:16px;font-weight:800;}
+.tag-b{background:var(--grng);color:var(--grn);border:1px solid rgba(34,197,94,.25);}
+.tag-a{background:var(--sur);color:var(--mut);border:1px solid var(--bor);}
+.hcard-cta{width:100%;background:var(--grd-amz);border:none;color:#000;border-radius:10px;padding:14px;font-size:13px;font-weight:900;display:flex;align-items:center;justify-content:center;gap:8px;transition:.3s;box-shadow:var(--sh-amz);}
+.hcard-cta:hover{opacity:.9;transform:translateY(-2px);box-shadow:0 12px 32px rgba(245,166,35,.35);}
+.proof{display:flex;align-items:center;gap:8px;margin-top:10px;}
+.pavs{display:flex;}.pav{width:24px;height:24px;border-radius:50%;border:2px solid var(--card);background:linear-gradient(135deg,var(--amz),var(--ali));display:flex;align-items:center;justify-content:center;font-size:10px;}
+.pav+.pav{margin-right:-7px;}[dir=ltr] .pav+.pav{margin-right:0;margin-left:-7px;}
+.proof-t{font-size:11px;color:var(--mut);}
+.proof-t span{color:var(--amz);font-weight:700;}
+
+/* URGENCY */
+.urg{background:linear-gradient(90deg,#180800,#140010,#001508);border-top:1px solid rgba(255,100,0,.2);border-bottom:1px solid rgba(255,100,0,.2);padding:13px 48px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;}
+.urg-l{display:flex;align-items:center;gap:12px;}
+.urg-fire{font-size:26px;animation:shake .8s infinite;}
+@keyframes shake{0%,100%{transform:rotate(0)}30%{transform:rotate(-8deg)}70%{transform:rotate(8deg)}}
+.urg-h{font-size:14px;font-weight:800;color:var(--ali);}
+.urg-p{font-size:11px;color:var(--mut);}
+.cdown{display:flex;gap:7px;align-items:center;}
+.cd{background:var(--card);border:1px solid var(--bor);border-radius:7px;padding:6px 10px;text-align:center;min-width:50px;}
+.cd-n{font-family:'Bebas Neue',sans-serif;font-size:24px;color:var(--amz);letter-spacing:1px;display:block;line-height:1;}
+.cd-l{font-size:8px;color:var(--mut);letter-spacing:1px;text-transform:uppercase;}
+.cd-sep{font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--ali);}
+
+/* BACK BUTTON */
+.back-btn{display:none;align-items:center;gap:7px;background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.1);color:var(--txt);padding:7px 16px;border-radius:20px;font-size:12px;font-weight:700;cursor:pointer;transition:.2s;margin:16px 24px 0;width:fit-content;}
+.back-btn:hover{background:rgba(255,255,255,.1);border-color:var(--amz);color:var(--amz);}
+.back-btn .bb-arrow{font-size:16px;transition:.2s;}
+.back-btn:hover .bb-arrow{transform:translateX(-3px);}
+[dir=rtl] .back-btn:hover .bb-arrow{transform:translateX(3px);}
+@media(max-width:640px){.back-btn{margin:12px 14px 0;}}
+
+/* STATUS BAR */
+.status-bar{background:var(--sur);border-bottom:1px solid var(--bor);padding:7px 20px;display:flex;align-items:center;justify-content:space-between;font-size:11px;flex-wrap:wrap;gap:8px;}
+.sb-left{display:flex;align-items:center;gap:14px;}
+.sb-item{display:flex;align-items:center;gap:5px;color:var(--mut);}
+.sb-dot{width:6px;height:6px;border-radius:50%;background:var(--grn);animation:pulse 2s infinite;}
+.sb-dot.updating{background:var(--amz);animation:blink .6s infinite;}
+.sb-dot.error{background:var(--ali);animation:none;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.sb-right{display:flex;align-items:center;gap:10px;}
+.sb-next{color:var(--mut);font-weight:600;}
+.sb-next span{color:var(--amz);font-weight:800;font-family:'Bebas Neue',sans-serif;font-size:14px;letter-spacing:1px;}
+.sb-refresh{background:none;border:1px solid var(--bor);color:var(--mut);border-radius:5px;padding:3px 9px;font-size:10px;font-weight:700;transition:.2s;cursor:pointer;}
+.sb-refresh:hover{border-color:var(--amz);color:var(--amz);}
+
+/* TRUST */
+.trust{background:linear-gradient(90deg,var(--sur),rgba(20,18,26,.8),var(--sur));border-top:1px solid var(--bor);border-bottom:1px solid var(--bor);padding:22px 48px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+.ti{display:flex;align-items:center;gap:12px;}
+.ti-ic{font-size:24px;flex-shrink:0;}
+.ti strong{display:block;font-size:12px;font-weight:800;margin-bottom:1px;}
+.ti span{font-size:10px;color:var(--mut);}
+
+/* ═══ PRODUCT SHOWCASE ═══ */
+.showcase-sec{padding:0 0 8px;}
+
+/* CATEGORY TABS */
+.cat-tabs{display:flex;gap:8px;overflow-x:auto;padding:20px 48px 0;scrollbar-width:none;-ms-overflow-style:none;border-bottom:1px solid var(--bor);}
+.cat-tabs::-webkit-scrollbar{display:none;}
+.cat-tab{display:flex;align-items:center;gap:6px;background:none;border:none;border-bottom:2.5px solid transparent;color:var(--mut);padding:10px 16px;font-size:13px;font-weight:700;white-space:nowrap;transition:.2s;cursor:pointer;border-radius:0;font-family:inherit;}
+.cat-tab:hover{color:var(--txt);}
+.cat-tab.active{color:var(--amz);border-bottom-color:var(--amz);}
+
+/* MASONRY GRID */
+.showcase-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(160px,1fr));
+  gap:0;
+  padding:0 48px;
+}
+.sc-item{position:relative;overflow:hidden;cursor:pointer;background:var(--card);}
+.sc-item:hover .sc-img{transform:scale(1.08);}
+.sc-item:hover .sc-overlay{opacity:1;}
+.sc-img-wrap{position:relative;overflow:hidden;aspect-ratio:1/1;}
+.sc-img{width:100%;height:100%;object-fit:cover;transition:transform .4s cubic-bezier(.4,0,.2,1);background:var(--sur);}
+.sc-img-fb{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:52px;background:var(--sur);}
+.sc-img-sk{position:absolute;inset:0;background:linear-gradient(90deg,var(--sur) 25%,var(--fnt) 50%,var(--sur) 75%);background-size:200% 100%;animation:shimmer 1.4s infinite;}
+.sc-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(7,6,10,.95) 0%,rgba(7,6,10,.3) 60%,transparent 100%);opacity:0;transition:opacity .3s;display:flex;flex-direction:column;justify-content:flex-end;padding:12px;}
+.sc-name{font-size:12px;font-weight:700;color:#fff;line-height:1.3;margin-bottom:4px;}
+.sc-price{font-family:'Bebas Neue',sans-serif;font-size:18px;color:var(--amz);letter-spacing:1px;}
+.sc-disc{font-size:10px;color:var(--ali);font-weight:800;margin-left:5px;}
+.sc-btm{display:flex;align-items:center;justify-content:space-between;margin-top:5px;}
+.sc-plat{font-size:9px;font-weight:900;padding:2px 7px;border-radius:4px;}
+.sc-plat.a{background:var(--amz);color:#000;}
+.sc-plat.e{background:var(--ali);color:#fff;}
+.sc-plat.b{background:linear-gradient(90deg,var(--amz),var(--ali));color:#fff;}
+.sc-wish{background:rgba(255,255,255,.15);border:none;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;transition:.2s;}
+.sc-wish:hover{background:var(--ali);transform:scale(1.1);}
+
+/* TALL ITEMS — every 7th item is taller */
+.sc-item.tall .sc-img-wrap{aspect-ratio:1/1.6;}
+/* WIDE ITEMS — every 5th item spans 2 cols */
+.sc-item.wide{grid-column:span 2;}
+.sc-item.wide .sc-img-wrap{aspect-ratio:2/1;}
+
+.showcase-more{text-align:center;padding:20px 0 32px;}
+.show-more-btn{background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.1);color:var(--mut);padding:10px 28px;border-radius:20px;font-size:13px;font-weight:700;cursor:pointer;transition:.2s;font-family:inherit;display:inline-flex;align-items:center;gap:8px;}
+.show-more-btn:hover{border-color:var(--amz);color:var(--amz);background:var(--amzg);}
+
+@media(max-width:1024px){.showcase-grid{padding:0 28px;}.cat-tabs{padding:20px 28px 0;}}
+@media(max-width:640px){
+  .showcase-grid{grid-template-columns:repeat(3,1fr);padding:0;gap:0;}
+  .sc-item.wide{grid-column:span 2;}
+  .cat-tabs{padding:16px 14px 0;gap:4px;}
+  .cat-tab{padding:8px 10px;font-size:11px;}
+}
+
+/* SECTION */
+.sec{padding:64px 48px;}
+.sec-head{text-align:center;margin-bottom:40px;}
+.sec-tag{display:inline-block;background:var(--amzg);border:1px solid rgba(255,153,0,.18);color:var(--amz);padding:4px 14px;border-radius:20px;font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;}
+.sec-title{font-size:clamp(22px,2.8vw,38px);font-weight:900;line-height:1.15;}
+.sec-title em{font-style:normal;background:var(--grd-amz);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.sec-sub{font-size:13px;color:var(--mut);margin-top:7px;line-height:1.75;}
+
+/* AI BOX */
+.ai-box{background:var(--card);border:2px solid var(--bor);border-radius:16px;padding:24px;margin-bottom:32px;transition:.2s;}
+.ai-box:focus-within{border-color:var(--pur);}
+.ai-head{display:flex;align-items:center;gap:11px;margin-bottom:16px;}
+.ai-av{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--amz),var(--ali));display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.ai-info h3{font-size:14px;font-weight:800;}
+.ai-info p{font-size:11px;color:var(--mut);}
+.ai-row{display:flex;gap:8px;}
+.ai-inp{flex:1;background:var(--sur);border:1.5px solid var(--bor);border-radius:9px;padding:12px 14px;color:var(--txt);font-family:inherit;font-size:13px;outline:none;transition:.2s;resize:none;height:48px;}
+.ai-inp:focus{border-color:var(--pur);}
+.ai-btn{background:linear-gradient(135deg,var(--amz),#d87200);border:none;border-radius:9px;color:#000;font-family:inherit;font-size:12px;font-weight:900;padding:0 22px;display:flex;align-items:center;gap:7px;transition:.2s;white-space:nowrap;}
+.ai-btn:hover{transform:translateY(-1px);box-shadow:0 5px 18px rgba(255,153,0,.3);}
+.ai-btn:disabled{opacity:.6;cursor:not-allowed;transform:none;}
+.pt-row{display:flex;align-items:center;gap:7px;margin-top:12px;flex-wrap:wrap;}
+.pt-lbl{font-size:11px;color:var(--mut);font-weight:600;}
+.pt-tog{display:flex;align-items:center;gap:6px;background:var(--sur);border:1.5px solid var(--bor);padding:5px 12px;border-radius:20px;font-size:11px;font-weight:700;transition:.2s;}
+.pt-tog.on-a{background:var(--amzg);border-color:var(--amz);color:var(--amz);}
+.pt-tog.on-e{background:var(--alig);border-color:var(--ali);color:var(--ali);}
+.pt-d{width:7px;height:7px;border-radius:50%;}
+
+/* LOADING */
+.ai-load{display:none;align-items:center;gap:14px;padding:24px;background:var(--card);border:1.5px solid var(--bor);border-radius:12px;margin-bottom:24px;}
+.ai-load.show{display:flex;}
+.dots{display:flex;gap:5px;}
+.dot{width:8px;height:8px;border-radius:50%;animation:bup 1.1s infinite;}
+.dot:nth-child(1){background:var(--amz);}
+.dot:nth-child(2){background:var(--ali);animation-delay:.18s;}
+.dot:nth-child(3){background:var(--pur);animation-delay:.36s;}
+@keyframes bup{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-9px)}}
+
+/* AI RESP */
+.ai-resp{display:none;background:var(--card);border:1.5px solid rgba(124,58,237,.3);border-radius:11px;padding:18px;margin-bottom:24px;}
+.ai-resp.show{display:block;}
+.ai-resp-h{display:flex;align-items:center;gap:8px;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--bor);}
+.ai-resp-t{font-size:13px;font-weight:800;color:var(--pur);}
+.ai-resp-txt{font-size:13px;color:var(--mut);line-height:1.8;}
+
+/* TOOLBAR */
+.toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:20px;}
+.t-count{font-size:12px;color:var(--mut);}
+.sort-row{display:flex;gap:5px;flex-wrap:wrap;}
+.sort-btn{background:var(--sur);border:1.5px solid var(--bor);color:var(--mut);padding:6px 12px;font-size:10px;font-weight:700;letter-spacing:.4px;border-radius:6px;transition:.2s;}
+.sort-btn.active,.sort-btn:hover{background:var(--amz);border-color:var(--amz);color:#000;}
+
+/* PRODUCTS */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;}
+.pcard{background:linear-gradient(160deg,var(--card),rgba(10,9,14,.9));border:1px solid rgba(255,255,255,.07);border-radius:16px;overflow:hidden;transition:.3s;position:relative;animation:fadeUp .35s ease both;}
+.pcard:hover{border-color:rgba(245,166,35,.4);box-shadow:0 16px 48px rgba(0,0,0,.6),0 0 0 1px rgba(245,166,35,.1);transform:translateY(-4px);}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.pimg{height:200px;background:var(--sur);display:flex;align-items:center;justify-content:center;position:relative;border-bottom:1px solid var(--bor);overflow:hidden;}
+.pimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .35s,opacity .3s;opacity:0;z-index:1;}
+.pimg img.loaded{opacity:1;}
+.pimg:hover img.loaded{transform:scale(1.07);}
+.pimg-fb{font-size:52px;position:relative;z-index:1;transition:opacity .2s;}
+.img-sk{position:absolute;inset:0;background:linear-gradient(90deg,var(--sur) 25%,var(--fnt) 50%,var(--sur) 75%);background-size:200% 100%;animation:shimmer 1.4s infinite;z-index:0;}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.pbadge-plat{position:absolute;top:9px;right:9px;padding:3px 9px;border-radius:5px;font-size:8px;font-weight:900;letter-spacing:.8px;text-transform:uppercase;z-index:3;}
+[dir=rtl] .pbadge-plat{right:auto;left:9px;}
+.bp-a{background:var(--amz);color:#000;}.bp-e{background:var(--ali);color:#fff;}.bp-b{background:linear-gradient(90deg,var(--amz),var(--ali));color:#fff;}
+.pbadge-disc{position:absolute;top:9px;left:9px;background:var(--ali);color:#fff;padding:3px 8px;border-radius:5px;font-size:9px;font-weight:900;z-index:3;}
+[dir=rtl] .pbadge-disc{left:auto;right:9px;}
+.pshare{position:absolute;bottom:0;left:0;right:0;background:rgba(9,8,10,.93);backdrop-filter:blur(8px);padding:9px 11px;display:flex;gap:5px;justify-content:center;transform:translateY(100%);transition:.28s;}
+.pcard:hover .pshare{transform:translateY(0);}
+.sh{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;transition:.18s;color:#fff;border:none;}
+.sh:hover{transform:scale(1.2);}
+.sh-wa{background:#25D366;}.sh-fb{background:#1877F2;}.sh-ig{background:linear-gradient(135deg,#f09433,#dc2743);}
+.sh-x{background:#111;border:1px solid #333;}.sh-tk{background:#010101;border:1px solid #333;}.sh-cp{background:var(--sur);border:1px solid var(--bor);color:var(--mut);}
+.pbody{padding:14px;}
+.pcat{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--mut);margin-bottom:4px;}
+.pname{font-size:13px;font-weight:700;line-height:1.4;margin-bottom:3px;}
+.pname-ar{font-size:11px;color:var(--mut);margin-bottom:7px;}
+.pstars{display:flex;align-items:center;gap:5px;margin-bottom:9px;}
+.stars{color:var(--amz);font-size:11px;}.rcount{font-size:10px;color:var(--mut);}
+.pprices{display:flex;align-items:baseline;gap:8px;margin-bottom:11px;flex-wrap:wrap;}
+.pprice{font-family:'Bebas Neue',sans-serif;font-size:26px;background:var(--grd-amz);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:1px;}
+.pold{font-size:12px;color:var(--mut);text-decoration:line-through;}
+.pbtns{display:grid;grid-template-columns:1fr 1fr auto;gap:5px;}
+.pb{padding:8px;border:none;border-radius:7px;font-size:10px;font-weight:900;text-align:center;transition:.2s;display:flex;align-items:center;justify-content:center;gap:4px;}
+.pb-a{background:var(--grd-amz);color:#000;box-shadow:var(--sh-amz);}.pb-a:hover{opacity:.9;transform:translateY(-1px);}
+.pb-e{background:var(--grd-ali);color:#fff;box-shadow:var(--sh-ali);}.pb-e:hover{opacity:.9;transform:translateY(-1px);}
+.pb-w{background:var(--sur);border:1.5px solid var(--bor);color:var(--mut);font-size:15px;padding:8px;}
+.pb-w:hover{background:var(--alig);border-color:var(--ali);}
+
+/* EMPTY */
+.empty{text-align:center;padding:64px 20px;grid-column:1/-1;}
+.empty-ic{font-size:56px;margin-bottom:16px;}
+.empty h3{font-size:20px;font-weight:900;margin-bottom:8px;}
+.empty p{font-size:13px;color:var(--mut);line-height:1.7;max-width:360px;margin:0 auto 22px;}
+.empty-btn{background:var(--amz);border:none;color:#000;border-radius:9px;padding:12px 24px;font-size:13px;font-weight:900;display:inline-flex;align-items:center;gap:7px;transition:.2s;}
+.empty-btn:hover{background:var(--amz2);}
+
+/* PROMO */
+.promo{background:linear-gradient(120deg,#180f00,#0e0016,#001208);border:1.5px solid var(--bor);border-radius:16px;padding:48px;display:grid;grid-template-columns:1fr auto;gap:36px;align-items:center;position:relative;overflow:hidden;margin-top:56px;}
+.promo::before{content:'';position:absolute;top:-60px;right:18%;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(255,153,0,.07),transparent 70%);}
+.promo-tag{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--amz);font-weight:800;margin-bottom:8px;}
+.promo-title{font-size:clamp(22px,2.8vw,36px);font-weight:900;line-height:1.2;margin-bottom:8px;}
+.promo-title em{font-style:normal;color:var(--amz);}
+.promo-sub{font-size:13px;color:var(--mut);line-height:1.7;}
+.promo-btns{display:flex;flex-direction:column;gap:9px;min-width:180px;}
+.promo-btn{padding:13px 24px;border:none;border-radius:9px;font-size:12px;font-weight:900;text-align:center;transition:.2s;display:flex;align-items:center;justify-content:center;gap:7px;}
+.promo-btn:hover{transform:translateY(-2px);filter:brightness(1.1);}
+.pb-amz{background:var(--grd-amz);color:#000;box-shadow:var(--sh-amz);}.pb-ali{background:var(--grd-ali);color:#fff;box-shadow:var(--sh-ali);}
+
+/* ═══ BESTSELLER & CHEAPEST SECTIONS ═══ */
+.feat-tabs{display:flex;gap:8px;margin-bottom:28px;flex-wrap:wrap;}
+.feat-tab{display:flex;align-items:center;gap:8px;padding:10px 20px;border-radius:10px;border:2px solid var(--bor);background:var(--sur);font-size:13px;font-weight:800;color:var(--mut);transition:.2s;cursor:pointer;}
+.feat-tab:hover{border-color:var(--amz);color:var(--amz);}
+.feat-tab.active-hot{background:linear-gradient(135deg,#ff4500,#ff8c00);border-color:transparent;color:#fff;}
+.feat-tab.active-cheap{background:linear-gradient(135deg,#16a34a,#22c55e);border-color:transparent;color:#fff;}
+.feat-tab .tab-count{background:rgba(255,255,255,.25);border-radius:20px;padding:2px 8px;font-size:10px;}
+.feat-panel{display:none;}.feat-panel.show{display:block;}
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;}
+
+/* MINI CARD for featured */
+.mcard{background:linear-gradient(160deg,var(--card),rgba(10,9,14,.9));border:1px solid rgba(255,255,255,.07);border-radius:14px;overflow:hidden;transition:.25s;position:relative;animation:fadeUp .3s ease both;}
+.mcard:hover{border-color:rgba(245,166,35,.4);transform:translateY(-4px);box-shadow:0 14px 40px rgba(0,0,0,.6);}
+.mcard-img{height:160px;background:var(--sur);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;border-bottom:1px solid var(--bor);}
+.mcard-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s,transform .35s;}
+.mcard-img img.loaded{opacity:1;}
+.mcard-img:hover img.loaded{transform:scale(1.07);}
+.mcard-fb{font-size:48px;position:relative;z-index:1;}
+.mcard-sk{position:absolute;inset:0;background:linear-gradient(90deg,var(--sur) 25%,var(--fnt) 50%,var(--sur) 75%);background-size:200% 100%;animation:shimmer 1.4s infinite;}
+.rank-badge{position:absolute;top:8px;right:8px;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;z-index:2;}
+[dir=rtl] .rank-badge{right:auto;left:8px;}
+.rank-1{background:#FFD700;color:#000;}
+.rank-2{background:#C0C0C0;color:#000;}
+.rank-3{background:#CD7F32;color:#fff;}
+.rank-other{background:var(--card);color:var(--mut);border:1px solid var(--bor);font-size:10px;}
+.cheap-badge{position:absolute;top:8px;left:8px;background:#16a34a;color:#fff;padding:3px 8px;border-radius:5px;font-size:9px;font-weight:900;z-index:2;}
+[dir=rtl] .cheap-badge{left:auto;right:8px;}
+.mcard-body{padding:12px;}
+.mcard-name{font-size:12px;font-weight:700;line-height:1.4;margin-bottom:3px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;}
+.mcard-price{font-family:'Bebas Neue',sans-serif;font-size:22px;background:var(--grd-amz);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:1px;}
+.mcard-price.cheap{background:linear-gradient(135deg,#22d45e,#16a34a);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.mcard-old{font-size:11px;color:var(--mut);text-decoration:line-through;margin-right:5px;}
+[dir=ltr] .mcard-old{margin-right:0;margin-left:5px;}
+.mcard-save{font-size:10px;color:#22c55e;font-weight:800;}
+.mcard-btns{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:9px;}
+.mb{padding:7px;border:none;border-radius:6px;font-size:10px;font-weight:900;text-align:center;transition:.2s;display:flex;align-items:center;justify-content:center;gap:3px;}
+.mb-a{background:var(--grd-amz);color:#000;}.mb-a:hover{opacity:.9;}
+.mb-e{background:var(--grd-ali);color:#fff;}.mb-e:hover{opacity:.9;}
+.feat-loading{display:none;text-align:center;padding:40px;color:var(--mut);}
+.feat-loading.show{display:block;}
+.feat-dots{display:flex;gap:6px;justify-content:center;margin-bottom:12px;}
+
+/* PRICE FILTER BAR */
+.price-filter{display:flex;align-items:center;gap:12px;background:var(--card);border:1.5px solid var(--bor);border-radius:10px;padding:12px 18px;margin-bottom:20px;flex-wrap:wrap;}
+.pf-label{font-size:12px;color:var(--mut);font-weight:700;white-space:nowrap;}
+.pf-range{flex:1;min-width:120px;accent-color:var(--grn);}
+.pf-val{font-family:'Bebas Neue',sans-serif;font-size:18px;color:#22c55e;letter-spacing:1px;min-width:60px;}
+.pf-btns{display:flex;gap:6px;flex-wrap:wrap;}
+.pf-btn{background:var(--sur);border:1.5px solid var(--bor);color:var(--mut);padding:5px 12px;border-radius:6px;font-size:11px;font-weight:700;transition:.2s;}
+.pf-btn.active,.pf-btn:hover{background:var(--grn);border-color:var(--grn);color:#000;}
+
+.share-sec{background:var(--card);border:1.5px solid var(--bor);border-radius:16px;padding:32px;text-align:center;}
+.share-sec h3{font-size:18px;font-weight:800;margin-bottom:6px;}
+.share-sec p{font-size:12px;color:var(--mut);margin-bottom:24px;}
+.soc-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+.soc-big{display:flex;align-items:center;gap:8px;padding:11px 20px;border-radius:9px;border:none;font-size:12px;font-weight:800;transition:.2s;color:#fff;}
+.soc-big:hover{transform:translateY(-2px);filter:brightness(1.12);}
+.sb-wa{background:#25D366;}.sb-fb{background:#1877F2;}.sb-ig{background:linear-gradient(135deg,#f09433,#dc2743,#bc1888);}
+.sb-x{background:#111;border:1px solid #333;}.sb-tk{background:#111;border:1px solid #333;}.sb-yt{background:#FF0000;}
+
+/* UGC */
+.ugc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;}
+.ugc{background:var(--card);border:1.5px solid var(--bor);border-radius:12px;overflow:hidden;transition:.25s;}
+.ugc:hover{border-color:var(--amz);transform:scale(1.015);}
+.ugc-img{height:150px;display:flex;align-items:center;justify-content:center;font-size:48px;background:var(--sur);}
+.ugc-body{padding:11px;}
+.ugc-u{display:flex;align-items:center;gap:7px;margin-bottom:7px;}
+.ugc-av{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--amz),var(--ali));display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;}
+.ugc-name{font-size:11px;font-weight:700;}.ugc-plat{font-size:9px;color:var(--mut);}
+.ugc-txt{font-size:11px;color:var(--mut);line-height:1.6;margin-bottom:7px;}
+.ugc-stars{font-size:10px;color:var(--amz);margin-bottom:7px;}
+.ugc-acts{display:flex;gap:6px;}
+.ugc-btn{background:none;border:1px solid var(--bor);color:var(--mut);border-radius:20px;padding:3px 9px;font-size:10px;font-weight:600;transition:.2s;}
+.ugc-btn:hover.like{border-color:var(--ali);color:var(--ali);}
+.ugc-btn:hover.share{border-color:var(--amz);color:var(--amz);}
+
+/* ═══ ABOUT PAGE ═══ */
+.about-hero{text-align:center;padding:80px 48px 48px;max-width:700px;margin:0 auto;}
+.about-hero h1{font-size:clamp(28px,4vw,52px);font-weight:900;margin-bottom:14px;}
+.about-hero h1 em{font-style:normal;color:var(--amz);}
+.about-hero p{font-size:15px;color:var(--mut);line-height:1.85;}
+.about-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px;padding:0 48px 64px;}
+.acard{background:var(--card);border:1.5px solid var(--bor);border-radius:14px;padding:28px;}
+.acard-ic{font-size:36px;margin-bottom:14px;}
+.acard h3{font-size:16px;font-weight:800;margin-bottom:8px;}
+.acard p{font-size:13px;color:var(--mut);line-height:1.75;}
+.about-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding:0 48px 64px;}
+.astat{background:var(--card);border:1.5px solid var(--bor);border-radius:14px;padding:28px;text-align:center;}
+.astat-n{font-family:'Bebas Neue',sans-serif;font-size:44px;color:var(--amz);letter-spacing:2px;line-height:1;}
+.astat-l{font-size:12px;color:var(--mut);margin-top:4px;}
+
+/* ═══ CONTACT PAGE ═══ */
+.contact-wrap{max-width:680px;margin:0 auto;padding:72px 24px 80px;}
+.contact-wrap h1{font-size:clamp(24px,3.5vw,42px);font-weight:900;text-align:center;margin-bottom:8px;}
+.contact-wrap h1 em{font-style:normal;color:var(--amz);}
+.contact-sub{text-align:center;font-size:13px;color:var(--mut);line-height:1.8;margin-bottom:40px;}
+.contact-form{background:var(--card);border:1.5px solid var(--bor);border-radius:16px;padding:36px;display:flex;flex-direction:column;gap:16px;}
+.cf-label{font-size:12px;font-weight:700;color:var(--mut);margin-bottom:5px;display:block;}
+.cf-input,.cf-ta{width:100%;background:var(--sur);border:1.5px solid var(--bor);border-radius:9px;padding:12px 14px;color:var(--txt);font-family:inherit;font-size:13px;outline:none;transition:.2s;}
+.cf-input:focus,.cf-ta:focus{border-color:var(--amz);}
+.cf-ta{resize:vertical;min-height:130px;}
+.cf-submit{background:var(--amz);border:none;color:#000;border-radius:9px;padding:14px;font-size:14px;font-weight:900;width:100%;transition:.2s;}
+.cf-submit:hover{background:var(--amz2);}
+.contact-info{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:32px;}
+.cinfo{background:var(--card);border:1.5px solid var(--bor);border-radius:12px;padding:20px;text-align:center;}
+.cinfo-ic{font-size:28px;margin-bottom:10px;}
+.cinfo h4{font-size:13px;font-weight:800;margin-bottom:4px;}
+.cinfo p{font-size:11px;color:var(--mut);}
+.contact-soc{display:flex;gap:10px;justify-content:center;margin-top:28px;flex-wrap:wrap;}
+.csoc{display:flex;align-items:center;gap:8px;background:var(--card);border:1.5px solid var(--bor);border-radius:9px;padding:10px 18px;font-size:12px;font-weight:700;transition:.2s;}
+.csoc:hover{border-color:var(--amz);background:var(--amzg);}
+
+/* ═══ FOOTER ═══ */
+footer{background:var(--sur);border-top:1px solid var(--bor);padding:52px 48px 28px;}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:36px;margin-bottom:44px;}
+.footer-logo{font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--amz);letter-spacing:3px;margin-bottom:10px;}
+.footer-logo b{color:var(--txt);}
+.footer-desc{font-size:12px;color:var(--mut);line-height:1.8;margin-bottom:18px;}
+.footer-soc{display:flex;gap:7px;flex-wrap:wrap;}
+.fsoc{width:34px;height:34px;border-radius:7px;border:1.5px solid var(--bor);background:var(--card);display:flex;align-items:center;justify-content:center;font-size:15px;transition:.2s;}
+.fsoc:hover{border-color:var(--amz);transform:translateY(-2px);}
+.fc-title{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--amz);font-weight:800;margin-bottom:16px;}
+.flinks{list-style:none;display:flex;flex-direction:column;gap:9px;}
+.flinks a{color:var(--mut);font-size:12px;transition:.2s;}
+.flinks a:hover{color:var(--txt);}
+.footer-bot{border-top:1px solid var(--bor);padding-top:20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+.footer-copy{font-size:10px;color:var(--mut);}
+.footer-aff{font-size:9px;color:var(--mut);max-width:450px;line-height:1.6;opacity:.55;}
+
+/* ═══ MODALS ═══ */
+.overlay-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:700;align-items:center;justify-content:center;backdrop-filter:blur(8px);}
+.overlay-bg.open{display:flex;}
+.modal{background:var(--card);border:1.5px solid var(--bor);border-radius:18px;padding:36px;width:380px;max-width:92vw;position:relative;box-shadow:0 24px 80px rgba(0,0,0,.7);}
+.modal-x{position:absolute;top:14px;right:14px;background:none;border:none;color:var(--mut);font-size:20px;}
+[dir=rtl] .modal-x{right:auto;left:14px;}
+.modal-x:hover{color:var(--txt);}
+.modal-logo{font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--amz);letter-spacing:3px;text-align:center;margin-bottom:5px;}
+.modal-sub{text-align:center;font-size:12px;color:var(--mut);margin-bottom:24px;}
+.sl-btns{display:flex;flex-direction:column;gap:10px;margin-bottom:16px;}
+.sl-btn{display:flex;align-items:center;gap:12px;background:var(--sur);border:1.5px solid var(--bor);border-radius:9px;padding:12px 18px;font-size:13px;font-weight:700;color:var(--txt);transition:.2s;}
+.sl-btn:hover{border-color:var(--amz);background:var(--fnt);transform:translateY(-1px);}
+.sl-ic{width:26px;height:26px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;}
+.mdivider{display:flex;align-items:center;gap:10px;margin:14px 0;}
+.mdivider::before,.mdivider::after{content:'';flex:1;height:1px;background:var(--bor);}
+.mdivider span{font-size:11px;color:var(--mut);}
+.m-input{width:100%;background:var(--sur);border:1.5px solid var(--bor);border-radius:9px;padding:12px 14px;color:var(--txt);font-family:inherit;font-size:13px;outline:none;margin-bottom:9px;transition:.2s;}
+.m-input:focus{border-color:var(--amz);}
+.m-submit{width:100%;background:var(--amz);border:none;border-radius:9px;padding:13px;font-size:13px;font-weight:900;color:#000;transition:.2s;}
+.m-submit:hover{background:var(--amz2);}
+
+/* CART DRAWER */
+.cart-ovl{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:600;opacity:0;pointer-events:none;transition:.3s;backdrop-filter:blur(6px);}
+.cart-ovl.open{opacity:1;pointer-events:all;}
+.cart-drw{position:fixed;top:0;left:-420px;width:420px;height:100vh;background:var(--card);border-right:1.5px solid var(--bor);z-index:601;display:flex;flex-direction:column;transition:left .32s cubic-bezier(.4,0,.2,1);box-shadow:18px 0 56px rgba(0,0,0,.6);}
+[dir=rtl] .cart-drw{left:auto;right:-420px;border-right:none;border-left:1.5px solid var(--bor);box-shadow:-18px 0 56px rgba(0,0,0,.6);}
+.cart-drw.open{left:0;}
+[dir=rtl] .cart-drw.open{left:auto;right:0;}
+.cart-hd{padding:20px 22px;border-bottom:1.5px solid var(--bor);display:flex;align-items:center;justify-content:space-between;}
+.cart-hd h2{font-size:18px;font-weight:900;}
+.cart-x{background:none;border:none;color:var(--mut);font-size:22px;transition:.2s;}
+.cart-x:hover{color:var(--txt);}
+.cart-list{flex:1;overflow-y:auto;padding:14px;}
+.cart-item{display:flex;gap:10px;align-items:center;background:var(--sur);border-radius:9px;padding:12px;margin-bottom:10px;}
+.ci-em{font-size:28px;flex-shrink:0;}
+.ci-info{flex:1;min-width:0;}
+.ci-name{font-size:12px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-bottom:3px;}
+.ci-plat{font-size:9px;font-weight:800;padding:2px 6px;border-radius:4px;}
+.ci-pr{font-size:14px;font-weight:900;color:var(--amz);}
+.ci-rm{background:none;border:none;color:var(--mut);font-size:18px;transition:.2s;}
+.ci-rm:hover{color:var(--ali);}
+.cart-empty-wrap{text-align:center;padding:56px 16px;color:var(--mut);}
+.cart-empty-ic{font-size:48px;margin-bottom:12px;}
+.cart-ft{padding:16px 22px;border-top:1.5px solid var(--bor);}
+.cart-tot{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;}
+.ct-lbl{font-size:12px;color:var(--mut);}
+.ct-pr{font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--amz);letter-spacing:1px;}
+.cart-co{width:100%;background:linear-gradient(135deg,var(--amz),#d87200);border:none;color:#000;border-radius:9px;padding:13px;font-size:13px;font-weight:900;transition:.2s;}
+.cart-co:hover{transform:translateY(-1px);box-shadow:0 5px 18px rgba(255,153,0,.3);}
+
+/* SHARE POPUP */
+.share-pop{display:none;position:fixed;z-index:800;background:var(--card);border:1.5px solid var(--bor);border-radius:13px;padding:18px;min-width:270px;box-shadow:0 18px 56px rgba(0,0,0,.7);}
+.share-pop.open{display:block;}
+.sp-title{font-size:13px;font-weight:800;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;}
+.sp-x{background:none;border:none;color:var(--mut);font-size:18px;}
+.sp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px;}
+.sp-item{display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 7px;border-radius:9px;border:1.5px solid var(--bor);background:var(--sur);transition:.2s;color:var(--txt);}
+.sp-item:hover{border-color:var(--amz);background:var(--amzg);transform:translateY(-1px);}
+.sp-ic{font-size:20px;}.sp-nm{font-size:9px;font-weight:700;color:var(--mut);}
+.sp-link-row{display:flex;gap:7px;}
+.sp-link-inp{flex:1;background:var(--sur);border:1.5px solid var(--bor);border-radius:7px;padding:8px 11px;color:var(--txt);font-family:inherit;font-size:11px;outline:none;}
+.sp-copy{background:var(--amz);border:none;color:#000;border-radius:7px;padding:8px 12px;font-size:11px;font-weight:800;white-space:nowrap;transition:.2s;}
+.sp-copy:hover{background:var(--amz2);}
+
+/* TOAST */
+.toast{position:fixed;bottom:22px;right:22px;background:var(--card);border:1.5px solid var(--grn);border-radius:11px;padding:12px 18px;display:flex;align-items:center;gap:10px;z-index:1000;transform:translateY(72px);opacity:0;transition:all .32s cubic-bezier(.34,1.56,.64,1);max-width:300px;box-shadow:var(--sh);}
+[dir=rtl] .toast{right:auto;left:22px;}
+.toast.show{transform:translateY(0);opacity:1;}
+.toast-ic{font-size:20px;flex-shrink:0;}
+.toast-msg{font-size:12px;font-weight:600;line-height:1.4;}
+
+
+/* MOBILE BOTTOM NAV */
+.mob-nav{display:none;position:fixed;bottom:0;left:0;right:0;background:rgba(7,6,10,.97);border-top:1px solid var(--bor);backdrop-filter:blur(20px);z-index:500;padding:8px 0 env(safe-area-inset-bottom,8px);}
+.mob-nav-inner{display:flex;justify-content:space-around;}
+.mob-nav-btn{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 16px;background:none;border:none;color:var(--mut);font-size:10px;font-weight:700;transition:.2s;border-radius:8px;}
+.mob-nav-btn.active{color:var(--amz);}
+.mob-nav-btn .mn-ic{font-size:20px;line-height:1;}
+@media(max-width:640px){.mob-nav{display:block;}.page{padding-bottom:70px;}}
+
+/* RESPONSIVE */
+@media(max-width:1024px){.hero{grid-template-columns:1fr;min-height:auto;padding:40px 28px;}.hero-right{display:none;}.sec{padding:48px 28px;}.trust{grid-template-columns:1fr 1fr;padding:18px 28px;}.footer-grid{grid-template-columns:1fr 1fr;}.promo{grid-template-columns:1fr;}.urg{padding:12px 28px;}.about-stats{grid-template-columns:1fr 1fr;}.about-cards,.about-stats{padding:0 28px 48px;}.contact-info{grid-template-columns:1fr;}}
+@media(max-width:640px){nav{padding:0 12px;gap:7px;}.nav-search{display:none;}.nav-links{display:none;}.nav-soc{display:none;}.btn-login span{display:none;}.hero{padding:28px 14px;}.sec{padding:36px 14px;}.trust{grid-template-columns:1fr;padding:16px 14px;}footer{padding:36px 14px 22px;}.footer-grid{grid-template-columns:1fr;}.promo{padding:28px 18px;}.pgrid{grid-template-columns:1fr 1fr;}.about-stats{grid-template-columns:1fr 1fr;padding:0 14px 40px;}.about-cards{padding:0 14px 40px;}.about-hero{padding:48px 14px 32px;}.contact-wrap{padding:40px 14px 60px;}.contact-info{grid-template-columns:1fr;}}
+
+/* ═══ EMOJI FIX ═══ */
+@font-face {
+  font-family: 'EmojiFixed';
+  src: local('Apple Color Emoji'), local('Segoe UI Emoji'), 
+       local('Noto Color Emoji'), local('Android Emoji');
+  unicode-range: U+1F000-1FFFF, U+2600-27FF, U+FE00-FE0F;
+}
+* {
+  font-variant-emoji: emoji;
+}
+.em {
+  font-family: 'Noto Color Emoji','Apple Color Emoji','Segoe UI Emoji','Android Emoji',sans-serif;
+  font-style: normal;
+  display: inline-block;
+}
+</style>
+</head>
+<body>
+
+<!-- ANN -->
+<div class="ann">
+  <div class="ann-track" id="ann-track">
+    <span><span class="em">🔥</span> شحن مجاني فوق $50</span><span><span class="em">⚡</span> Amazon & AliExpress في مكان</span><span><span class="em">🤖</span> بحث بالذكاء الاصطناعي</span><span><span class="em">🌍</span> شحن لـ 150+ دولة</span><span><span class="em">💰</span> وفّر حتى 70%</span><span><span class="em">📱</span> شارك واكسب عمولة</span>
+    <span><span class="em">🔥</span> Free shipping over $50</span><span><span class="em">⚡</span> Amazon & AliExpress in one place</span><span><span class="em">🤖</span> AI-powered search</span><span><span class="em">🌍</span> Ship to 150+ countries</span><span><span class="em">💰</span> Save up to 70%</span><span><span class="em">📱</span> Share & earn commissions</span>
+  </div>
+</div>
+
+<!-- STATUS BAR -->
+<div class="status-bar" id="statusBar">
+  <div class="sb-left">
+    <div class="sb-item"><div class="sb-dot" id="sb-dot"></div><span id="sb-status">الأسعار محدّثة</span></div>
+    <div class="sb-item"><span class="em">🕐</span> <span id="sb-lastupdate">لم يتم التحديث بعد</span></div>
+    <div class="sb-item" id="sb-errs" style="display:none"><span class="em">⚠</span><span class="em">️</span> <span id="sb-err-msg"></span></div>
+  </div>
+  <div class="sb-right">
+    <div class="sb-next" id="sb-next-wrap">التحديث القادم: <span id="sb-countdown">60:00</span></div>
+    <button class="sb-refresh" onclick="manualRefresh()" id="sb-refresh-btn"><span class="em">🔄</span> تحديث الآن</button>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo" onclick="goPage('home')">SOUQ<b>AI</b></div>
+  <div class="nav-search">
+    <input type="text" id="navInp" placeholder="ابحث... / Search..." onkeydown="if(event.key==='Enter')navSearch()"/>
+    <button onclick="navSearch()"><span class="em">🔍</span></button>
+  </div>
+  <div class="nav-end">
+    <div class="nav-links">
+      <button class="nav-link active" onclick="goPage('home')" id="nl-home" data-ar="الرئيسية" data-en="Home">الرئيسية</button>
+      <button class="nav-link" onclick="goPage('about')" id="nl-about" data-ar="عن الموقع" data-en="About">عن الموقع</button>
+      <button class="nav-link" onclick="goPage('contact')" id="nl-contact" data-ar="تواصل" data-en="Contact">تواصل</button>
+    </div>
+    <div class="nav-soc">
+      <a class="soc-btn" href="https://wa.me/" target="_blank"><span class="em">💬</span></a>
+      <a class="soc-btn" href="https://facebook.com/" target="_blank"><span class="em">📘</span></a>
+      <a class="soc-btn" href="https://instagram.com/" target="_blank"><span class="em">📸</span></a>
+      <a class="soc-btn" href="https://tiktok.com/" target="_blank"><span class="em">🎵</span></a>
+      <a class="soc-btn" href="https://youtube.com/" target="_blank"><span class="em">▶</span><span class="em">️</span></a>
+    </div>
+    <button class="btn-lang" onclick="toggleLang()" id="langBtn">EN</button>
+    <button class="btn-login" onclick="openLogin()"><span class="em">👤</span> <span id="loginTxt">دخول</span></button>
+    <button class="btn-cart" onclick="openCart()"><span class="em">🛒</span><span class="cart-n" id="cartN">0</span></button>
+  </div>
+</nav>
+
+<!-- ═══ HOME PAGE ═══ -->
+<div class="page active" id="page-home">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-orb orb1"></div><div class="hero-orb orb2"></div><div class="hero-orb orb3"></div>
+  <div class="hero-left">
+    <div class="hero-pills">
+      <div class="pill"><div class="pill-dot pulse" style="background:var(--grn)"></div><span id="hp-live">مباشر الآن</span></div>
+      <div class="pill"><div class="pill-dot" style="background:var(--amz)"></div>Amazon</div>
+      <div class="pill"><div class="pill-dot" style="background:var(--ali)"></div>AliExpress</div>
+    </div>
+    <h1 class="hero-h1" id="hero-h1">أفضل <span class="hi">صفقة</span> بين<br>Amazon & AliExpress</h1>
+    <p class="hero-desc" id="hero-desc">الذكاء الاصطناعي يبحث في منصتين بنفس الوقت ويعرض لك أفضل سعر فوراً. شارك ما تجده مع أصدقائك عبر كل منصات التواصل.</p>
+    <div class="hero-form">
+      <input type="text" id="heroInp" placeholder="مثال: سماعات بلوتوث، ساعة ذكية..." onkeydown="if(event.key==='Enter')triggerSearch()"/>
+      <button onclick="triggerSearch()" id="hero-btn"><span class="em">🔍</span> <span id="hero-lbl">ابحث الآن</span></button>
+    </div>
+    <div class="qtags" id="qtags">
+      <button class="qtag" onclick="doSearch('سماعات بلوتوث')"><span class="em">🎧</span> سماعات</button>
+      <button class="qtag" onclick="doSearch('ساعة ذكية')"><span class="em">⌚</span> ساعات</button>
+      <button class="qtag" onclick="doSearch('هاتف ذكي')"><span class="em">📱</span> هواتف</button>
+      <button class="qtag" onclick="doSearch('ملابس')"><span class="em">👗</span> ملابس</button>
+      <button class="qtag" onclick="doSearch('كتب')"><span class="em">📚</span> كتب</button>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hcard">
+      <div class="hcard-live">
+        <div class="live-badge"><div class="live-dot"></div><div class="live-txt" id="live-lbl">مباشر</div></div>
+        <div style="font-size:12px;color:var(--mut)" id="live-title">مقارنة الأسعار</div>
+      </div>
+      <div class="hcard-stats">
+        <div class="stat"><span class="stat-n">2M+</span><div class="stat-l" id="s1">منتج متاح</div></div>
+        <div class="stat"><span class="stat-n" style="color:var(--grn)">70%</span><div class="stat-l" id="s2">أقصى توفير</div></div>
+        <div class="stat"><span class="stat-n" style="color:var(--ali)">150+</span><div class="stat-l" id="s3">دولة شحن</div></div>
+        <div class="stat"><span class="stat-n" style="color:var(--pur)">24/7</span><div class="stat-l" id="s4">دعم ذكي</div></div>
+      </div>
+      <div class="cmp-rows">
+        <div class="crow"><div class="crow-tag logo-a">AMZ</div><div class="crow-info"><div class="crow-nm">Sony WH-1000XM5</div><div class="crow-pr">$278</div></div><div class="crow-tag tag-a" id="ct-alt">متاح</div></div>
+        <div class="crow best"><div class="crow-tag logo-e">ALI</div><div class="crow-info"><div class="crow-nm">Sony WH-1000XM5</div><div class="crow-pr" style="color:var(--grn)">$189</div></div><div class="crow-tag tag-b" id="ct-best"><span class="em">✓</span> أفضل سعر</div></div>
+      </div>
+      <button class="hcard-cta" onclick="doSearch('سماعات بلوتوث')"><span class="em">🔍</span> <span id="cta-lbl">ابحث وقارن الآن</span></button>
+      <div class="proof">
+        <div class="pavs"><div class="pav"><span class="em">👤</span></div><div class="pav"><span class="em">👤</span></div><div class="pav"><span class="em">👤</span></div></div>
+        <div class="proof-t" id="proof-t"><span>+14,200</span> تسوّقوا اليوم</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- URGENCY -->
+<div class="urg">
+  <div class="urg-l"><div class="urg-fire"><span class="em">🔥</span></div><div><div class="urg-h" id="urg-h">عرض اليوم ينتهي خلال:</div><div class="urg-p" id="urg-p">خصومات حتى 70% على آلاف المنتجات</div></div></div>
+  <div class="cdown"><div class="cd"><span class="cd-n" id="cd-h">08</span><div class="cd-l" id="cdl-h">ساعة</div></div><div class="cd-sep">:</div><div class="cd"><span class="cd-n" id="cd-m">45</span><div class="cd-l" id="cdl-m">دقيقة</div></div><div class="cd-sep">:</div><div class="cd"><span class="cd-n" id="cd-s">30</span><div class="cd-l" id="cdl-s">ثانية</div></div></div>
+</div>
+
+<!-- TRUST -->
+<div class="trust">
+  <div class="ti"><div class="ti-ic"><span class="em">🔒</span></div><div><strong id="tr1">شراء آمن 100%</strong><span id="tr1d">روابط رسمية مباشرة</span></div></div>
+  <div class="ti"><div class="ti-ic"><span class="em">🤖</span></div><div><strong id="tr2">بحث بالذكاء الاصطناعي</strong><span id="tr2d">نتائج دقيقة ومخصصة</span></div></div>
+  <div class="ti"><div class="ti-ic"><span class="em">📱</span></div><div><strong id="tr3">شارك واكسب</strong><span id="tr3d">WhatsApp, TikTok, Instagram...</span></div></div>
+  <div class="ti"><div class="ti-ic"><span class="em">💰</span></div><div><strong id="tr4">أفضل سعر مضمون</strong><span id="tr4d">مقارنة فورية بين المنصتين</span></div></div>
+</div>
+
+<!-- PRODUCT SHOWCASE -->
+<section class="showcase-sec">
+  <!-- CATEGORY TABS -->
+  <div class="cat-tabs" id="catTabs">
+    <button class="cat-tab active" onclick="filterCat('all',this)" id="cat-all">🛍️ <span>All</span></button>
+    <button class="cat-tab" onclick="filterCat('electronics',this)">📱 <span>Electronics</span></button>
+    <button class="cat-tab" onclick="filterCat('fashion',this)">👗 <span>Fashion</span></button>
+    <button class="cat-tab" onclick="filterCat('home',this)">🏠 <span>Home</span></button>
+    <button class="cat-tab" onclick="filterCat('sports',this)">⚽ <span>Sports</span></button>
+    <button class="cat-tab" onclick="filterCat('beauty',this)">💄 <span>Beauty</span></button>
+    <button class="cat-tab" onclick="filterCat('books',this)">📚 <span>Books</span></button>
+  </div>
+
+  <!-- MASONRY PRODUCT GRID -->
+  <div class="showcase-grid" id="showcaseGrid"></div>
+
+  <!-- SCROLL INDICATOR -->
+  <div class="showcase-more" id="showcaseMore">
+    <button class="show-more-btn" onclick="loadMoreShowcase()">
+      <span id="show-more-lbl">Show More Products</span> <span class="em">↓</span>
+    </button>
+  </div>
+</section>
+
+<!-- SEARCH SECTION -->
+<section class="sec">
+  <div class="sec-head">
+    <div class="sec-tag" id="sec-tag"><span class="em">🤖</span> البحث الذكي</div>
+    <div class="sec-title" id="sec-title">اسأل الـ AI عن <em>أي منتج</em></div>
+    <div class="sec-sub" id="sec-sub">صف ما تبحث عنه — سيجد الذكاء الاصطناعي أفضل المنتجات من Amazon وAliExpress</div>
+  </div>
+
+  <div class="ai-box">
+    <div class="ai-head"><div class="ai-av"><span class="em">🤖</span></div><div class="ai-info"><h3 id="ai-t">مساعد التسوق الذكي</h3><p id="ai-st">سأجد لك أفضل المنتجات وأقل الأسعار</p></div></div>
+    <div class="ai-row">
+      <textarea class="ai-inp" id="aiInp" rows="1" placeholder="مثال: سماعات لاسلكية بجودة عالية تحت 60 دولار..." onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();runSearch();}"></textarea>
+      <button class="ai-btn" onclick="runSearch()" id="aiBtn"><span class="em">🔍</span> <span id="ai-lbl">ابحث</span></button>
+    </div>
+    <div class="pt-row">
+      <span class="pt-lbl" id="pt-lbl">البحث في:</span>
+      <button class="pt-tog on-a" id="tog-a" onclick="togglePlat('a')"><div class="pt-d" style="background:var(--amz)"></div>Amazon</button>
+      <button class="pt-tog on-e" id="tog-e" onclick="togglePlat('e')"><div class="pt-d" style="background:var(--ali)"></div>AliExpress</button>
+    </div>
+  </div>
+
+  <div class="ai-load" id="aiLoad"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div><div class="loading-msg" id="load-msg">جارٍ البحث في Amazon وAliExpress...</div></div>
+  <div class="ai-resp" id="aiResp"><div class="ai-resp-h"><span><span class="em">🤖</span></span><span class="ai-resp-t" id="resp-t">تحليل الذكاء الاصطناعي</span></div><div class="ai-resp-txt" id="respTxt"></div></div>
+
+  <div class="toolbar" id="toolbar" style="display:none">
+    <div class="t-count" id="tCount"></div>
+    <div class="sort-row">
+      <button class="sort-btn active" onclick="sort('rel',this)" id="sr-r">الأنسب</button>
+      <button class="sort-btn" onclick="sort('asc',this)" id="sr-a">الأرخص</button>
+      <button class="sort-btn" onclick="sort('desc',this)" id="sr-d">الأغلى</button>
+      <button class="sort-btn" onclick="sort('rat',this)" id="sr-rt">الأعلى تقييماً</button>
+    </div>
+  </div>
+
+  <div class="pgrid" id="pgrid">
+    <div class="empty" id="emptyState">
+      <div class="empty-ic"><span class="em">🛍</span><span class="em">️</span></div>
+      <h3 id="es-t">ابدأ البحث الآن</h3>
+      <p id="es-p">اكتب اسم المنتج وسيجد الذكاء الاصطناعي أفضل العروض من Amazon وAliExpress</p>
+      <button class="empty-btn" onclick="doSearch('إلكترونيات')"><span class="em">📱</span> <span id="es-btn">جرّب: إلكترونيات</span></button>
+    </div>
+  </div>
+
+  <div class="promo">
+    <div>
+      <div class="promo-tag" id="promo-tag"><span class="em">🔥</span> عروض حصرية</div>
+      <h2 class="promo-title" id="promo-title">وفّر أكثر مع <em>SOUQAI</em></h2>
+      <p class="promo-sub" id="promo-sub">الذكاء الاصطناعي يقارن ويوفر لك أفضل صفقة في ثوانٍ</p>
+    </div>
+    <div class="promo-btns">
+      <a href="https://www.amazon.com" target="_blank" class="promo-btn pb-amz"><span class="em">🟠</span> Amazon</a>
+      <a href="https://www.aliexpress.com" target="_blank" class="promo-btn pb-ali"><span class="em">🔴</span> AliExpress</a>
+    </div>
+  </div>
+</section>
+
+<!-- BESTSELLER & CHEAPEST -->
+<section class="sec" style="padding-top:0" id="feat-sec">
+  <div class="sec-head">
+    <div class="sec-tag" id="feat-tag"><span class="em">🔥</span> اختيارات SOUQAI</div>
+    <div class="sec-title" id="feat-title">الأكثر مبيعاً و<em>أقل الأسعار</em></div>
+    <div class="sec-sub" id="feat-sub">منتجات مختارة بعناية — الأكثر طلباً والأرخص سعراً الآن</div>
+  </div>
+  <div class="feat-tabs">
+    <button class="feat-tab active-hot" id="tab-hot" onclick="switchFeatTab('hot')"><span class="em">🔥</span> <span id="tab-hot-lbl">الأكثر مبيعاً</span> <span class="tab-count" id="hot-count">8</span></button>
+    <button class="feat-tab" id="tab-cheap" onclick="switchFeatTab('cheap')"><span class="em">💰</span> <span id="tab-cheap-lbl">أقل الأسعار</span> <span class="tab-count" id="cheap-count">8</span></button>
+    <button class="feat-tab" id="tab-new" onclick="switchFeatTab('new')" style="margin-right:auto;margin-left:auto"><span class="em">✨</span> <span id="tab-new-lbl">وصل حديثاً</span></button>
+    <button style="background:var(--amzg);border:1.5px solid var(--amz);color:var(--amz);padding:8px 14px;border-radius:8px;font-size:11px;font-weight:800;cursor:pointer;transition:.2s" onclick="loadFeatured()" id="refresh-btn"><span class="em">🔄</span> <span id="refresh-lbl">تحديث</span></button>
+  </div>
+  <div class="price-filter" id="price-filter" style="display:none">
+    <span class="pf-label" id="pf-lbl"><span class="em">🏷</span><span class="em">️</span> الحد الأقصى:</span>
+    <input type="range" class="pf-range" id="priceRange" min="5" max="200" value="50" oninput="filterByPrice(this.value)"/>
+    <span class="pf-val">$<span id="priceVal">50</span></span>
+    <div class="pf-btns">
+      <button class="pf-btn active" onclick="setPrice(10,this)">-$10</button>
+      <button class="pf-btn" onclick="setPrice(25,this)">-$25</button>
+      <button class="pf-btn" onclick="setPrice(50,this)">-$50</button>
+      <button class="pf-btn" onclick="setPrice(100,this)">-$100</button>
+    </div>
+  </div>
+  <div class="feat-loading" id="featLoad"><div class="feat-dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div><div id="feat-load-msg">جارٍ تحميل أفضل المنتجات...</div></div>
+  <div class="feat-panel show" id="panel-hot"><div class="feat-grid" id="hot-grid"></div></div>
+  <div class="feat-panel" id="panel-cheap"><div class="feat-grid" id="cheap-grid"></div></div>
+  <div class="feat-panel" id="panel-new"><div class="feat-grid" id="new-grid"></div></div>
+</section>
+
+<!-- SHARE SECTION -->
+<section class="sec" style="padding-top:0">
+  <div class="sec-head">
+    <div class="sec-tag" id="soc-tag"><span class="em">📱</span> شارك مع أصدقائك</div>
+    <div class="sec-title" id="soc-title">شارك <em>أفضل الصفقات</em></div>
+    <div class="sec-sub" id="soc-sub">أرسل أفضل العروض عبر WhatsApp, Instagram, TikTok وكل منصات التواصل</div>
+  </div>
+  <div class="share-sec">
+    <h3 id="ss-t"><span class="em">📤</span> شارك المتجر الآن</h3>
+    <p id="ss-p">اكسب عمولة على كل شراء يأتي عبر رابطك</p>
+    <div class="soc-btns">
+      <button class="soc-big sb-wa" onclick="shareStore('wa')"><span class="em">💬</span> WhatsApp</button>
+      <button class="soc-big sb-fb" onclick="shareStore('fb')"><span class="em">📘</span> Facebook</button>
+      <button class="soc-big sb-ig" onclick="shareStore('ig')"><span class="em">📸</span> Instagram</button>
+      <button class="soc-big sb-x" onclick="shareStore('x')"><span class="em">✖</span> X</button>
+      <button class="soc-big sb-tk" onclick="shareStore('tk')"><span class="em">🎵</span> TikTok</button>
+      <button class="soc-big sb-yt" onclick="shareStore('yt')"><span class="em">▶</span><span class="em">️</span> YouTube</button>
+    </div>
+  </div>
+</section>
+
+<!-- UGC -->
+<section class="sec" style="padding-top:0">
+  <div class="sec-head">
+    <div class="sec-tag" id="ugc-tag"><span class="em">⭐</span> آراء المشترين</div>
+    <div class="sec-title" id="ugc-title">ماذا قال <em>عملاؤنا</em></div>
+  </div>
+  <div class="ugc-grid" id="ugcGrid"></div>
+</section>
+
+</div><!-- end home -->
+
+<!-- ═══ ABOUT PAGE ═══ -->
+<div class="page" id="page-about">
+  <button class="back-btn" id="back-btn" onclick="goBack()">
+    <span class="bb-arrow">←</span> <span id="back-lbl">Back</span>
+  </button>
+  <div class="about-hero">
+    <div class="sec-tag" id="ab-tag"><span class="em">🚀</span> من نحن</div>
+    <h1 id="ab-h1">متجر ذكي يجمع <em>أفضل العروض</em></h1>
+    <p id="ab-p">SOUQAI هو منصة مقارنة أسعار مدعومة بالذكاء الاصطناعي، تجمع Amazon وAliExpress في مكان واحد. نساعدك على إيجاد أفضل سعر في ثوانٍ مع إمكانية المشاركة الفورية عبر كل مواقع التواصل الاجتماعي.</p>
+  </div>
+  <div class="about-stats">
+    <div class="astat"><div class="astat-n">2M+</div><div class="astat-l" id="as1">منتج متاح</div></div>
+    <div class="astat"><div class="astat-n" style="color:var(--grn)">70%</div><div class="astat-l" id="as2">أقصى توفير</div></div>
+    <div class="astat"><div class="astat-n" style="color:var(--ali)">150+</div><div class="astat-l" id="as3">دولة شحن</div></div>
+    <div class="astat"><div class="astat-n" style="color:var(--pur)">50K+</div><div class="astat-l" id="as4">مستخدم راضٍ</div></div>
+  </div>
+  <div class="about-cards">
+    <div class="acard"><div class="acard-ic"><span class="em">🤖</span></div><h3 id="ac1-t">بحث بالذكاء الاصطناعي</h3><p id="ac1-p">نستخدم Gemini AI للبحث الذكي في ملايين المنتجات وإعطائك أدق النتائج وأفضل التوصيات بلغتك العربية أو الإنجليزية.</p></div>
+    <div class="acard"><div class="acard-ic"><span class="em">💰</span></div><h3 id="ac2-t">مقارنة الأسعار الفورية</h3><p id="ac2-p">نقارن أسعار Amazon وAliExpress في نفس اللحظة لنضمن أنك تحصل على أفضل سعر ممكن في السوق.</p></div>
+    <div class="acard"><div class="acard-ic"><span class="em">📱</span></div><h3 id="ac3-t">مشاركة سهلة</h3><p id="ac3-p">شارك أي منتج أو صفقة مع أصدقائك عبر WhatsApp, Instagram, TikTok, Facebook, X وكل المنصات بضغطة واحدة.</p></div>
+    <div class="acard"><div class="acard-ic"><span class="em">🔒</span></div><h3 id="ac4-t">شراء آمن</h3><p id="ac4-p">جميع روابطنا تؤدي مباشرة إلى Amazon وAliExpress الرسميين. نحن وسيط موثوق يكسب عمولة عند الشراء عبر روابطنا.</p></div>
+    <div class="acard"><div class="acard-ic"><span class="em">🌍</span></div><h3 id="ac5-t">شحن عالمي</h3><p id="ac5-p">نغطي أكثر من 150 دولة حول العالم مع خيارات شحن متعددة تناسب احتياجاتك وميزانيتك.</p></div>
+    <div class="acard"><div class="acard-ic"><span class="em">⭐</span></div><h3 id="ac6-t">مجتمع المشترين</h3><p id="ac6-p">آلاف المشترين يشاركون تجاربهم وتقييماتهم يومياً. استفد من تجارب الآخرين قبل الشراء.</p></div>
+  </div>
+  <div style="padding:0 48px 64px">
+    <div class="share-sec">
+      <h3 id="ab-sh-t">انضم إلينا على مواقع التواصل</h3>
+      <p id="ab-sh-p">تابعنا لأحدث العروض والصفقات يومياً</p>
+      <div class="soc-btns">
+        <button class="soc-big sb-wa" onclick="shareStore('wa')"><span class="em">💬</span> WhatsApp</button>
+        <button class="soc-big sb-fb" onclick="shareStore('fb')"><span class="em">📘</span> Facebook</button>
+        <button class="soc-big sb-ig" onclick="shareStore('ig')"><span class="em">📸</span> Instagram</button>
+        <button class="soc-big sb-tk" onclick="shareStore('tk')"><span class="em">🎵</span> TikTok</button>
+        <button class="soc-big sb-yt" onclick="shareStore('yt')"><span class="em">▶</span><span class="em">️</span> YouTube</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ CONTACT PAGE ═══ -->
+<div class="page" id="page-contact">
+  <button class="back-btn" onclick="goBack()">
+    <span class="bb-arrow">←</span> <span class="back-lbl-txt">Back</span>
+  </button>
+  <div class="contact-wrap">
+    <h1 id="ct-h1">تواصل <em>معنا</em></h1>
+    <p class="contact-sub" id="ct-sub">هل لديك سؤال أو اقتراح؟ نحن هنا للمساعدة في أي وقت. يمكنك أيضاً التواصل معنا عبر مواقع التواصل الاجتماعي.</p>
+    <div class="contact-form">
+      <div><label class="cf-label" id="cf-name">الاسم الكامل</label><input class="cf-input" type="text" placeholder="خليل..."/></div>
+      <div><label class="cf-label" id="cf-email">البريد الإلكتروني</label><input class="cf-input" type="email" placeholder="email@example.com"/></div>
+      <div><label class="cf-label" id="cf-subj">الموضوع</label><input class="cf-input" type="text" placeholder="استفسار عن منتج..."/></div>
+      <div><label class="cf-label" id="cf-msg">رسالتك</label><textarea class="cf-ta" placeholder="اكتب رسالتك هنا..."></textarea></div>
+      <button class="cf-submit" onclick="sendContact()" id="cf-send"><span class="em">📤</span> إرسال الرسالة</button>
+    </div>
+    <div class="contact-info">
+      <div class="cinfo"><div class="cinfo-ic"><span class="em">💬</span></div><h4 id="ci1-t">واتساب</h4><p id="ci1-p">متاح 24/7 للرد الفوري</p></div>
+      <div class="cinfo"><div class="cinfo-ic"><span class="em">📧</span></div><h4 id="ci2-t">البريد الإلكتروني</h4><p id="ci2-p">نرد خلال 24 ساعة</p></div>
+      <div class="cinfo"><div class="cinfo-ic"><span class="em">📱</span></div><h4 id="ci3-t">السوشيال ميديا</h4><p id="ci3-p">تابعنا على كل المنصات</p></div>
+    </div>
+    <div class="contact-soc">
+      <a class="csoc" href="https://wa.me/" target="_blank"><span class="em">💬</span> WhatsApp</a>
+      <a class="csoc" href="https://facebook.com/" target="_blank"><span class="em">📘</span> Facebook</a>
+      <a class="csoc" href="https://instagram.com/" target="_blank"><span class="em">📸</span> Instagram</a>
+      <a class="csoc" href="https://tiktok.com/" target="_blank"><span class="em">🎵</span> TikTok</a>
+      <a class="csoc" href="https://youtube.com/" target="_blank"><span class="em">▶</span><span class="em">️</span> YouTube</a>
+      <a class="csoc" href="https://twitter.com/" target="_blank"><span class="em">✖</span> X</a>
+      <a class="csoc" href="https://t.me/" target="_blank"><span class="em">✈</span><span class="em">️</span> Telegram</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">SOUQ<b>AI</b></div>
+      <div class="footer-desc" id="fd">متجر ذكي يجمع Amazon وAliExpress مدعوم بالذكاء الاصطناعي. ابحث، قارن، اشتر، وشارك.</div>
+      <div class="footer-soc">
+        <a class="fsoc" href="https://wa.me/" target="_blank"><span class="em">💬</span></a>
+        <a class="fsoc" href="https://facebook.com/" target="_blank"><span class="em">📘</span></a>
+        <a class="fsoc" href="https://instagram.com/" target="_blank"><span class="em">📸</span></a>
+        <a class="fsoc" href="https://tiktok.com/" target="_blank"><span class="em">🎵</span></a>
+        <a class="fsoc" href="https://youtube.com/" target="_blank"><span class="em">▶</span><span class="em">️</span></a>
+        <a class="fsoc" href="https://twitter.com/" target="_blank"><span class="em">✖</span></a>
+        <a class="fsoc" href="https://t.me/" target="_blank"><span class="em">✈</span><span class="em">️</span></a>
+      </div>
+    </div>
+    <div><div class="fc-title" id="fc1">روابط سريعة</div><ul class="flinks"><li><a href="#" onclick="goPage('home')" id="fl1">الرئيسية</a></li><li><a href="#" onclick="goPage('about')" id="fl2">عن الموقع</a></li><li><a href="#" onclick="goPage('contact')" id="fl3">تواصل معنا</a></li></ul></div>
+    <div><div class="fc-title" id="fc2">المنصات</div><ul class="flinks"><li><a href="https://amazon.com" target="_blank">Amazon</a></li><li><a href="https://aliexpress.com" target="_blank">AliExpress</a></li><li><a href="https://affiliate-program.amazon.com" target="_blank" id="fl4">Amazon Affiliate</a></li></ul></div>
+    <div><div class="fc-title" id="fc3">الدعم</div><ul class="flinks"><li><a href="#" onclick="goPage('contact')" id="fl5">اتصل بنا</a></li><li><a href="#" id="fl6">سياسة الخصوصية</a></li><li><a href="#" id="fl7">الشروط والأحكام</a></li></ul></div>
+  </div>
+  <div class="footer-bot">
+    <div class="footer-copy" id="fcopy"><span class="em">©</span> 2024 SOUQAI — جميع الحقوق محفوظة</div>
+    <div class="footer-aff" id="faff">* نشارك في برنامج Amazon Associates وAliExpress Affiliate. نكسب عمولة عند الشراء عبر روابطنا.</div>
+  </div>
+</footer>
+
+<!-- LOGIN MODAL -->
+<div class="overlay-bg" id="loginModal">
+  <div class="modal">
+    <button class="modal-x" onclick="closeLogin()"><span class="em">✕</span></button>
+    <div class="modal-logo">SOUQ<b style="color:var(--txt)">AI</b></div>
+    <div class="modal-sub" id="m-sub">سجّل دخولك للوصول لأفضل العروض</div>
+    <div class="sl-btns">
+      <button class="sl-btn" onclick="socialLogin('Google')"><div class="sl-ic" style="background:#fff"><span class="em">🔵</span></div><span id="sl-g">الدخول بـ Google</span></button>
+      <button class="sl-btn" onclick="socialLogin('Facebook')"><div class="sl-ic" style="background:#1877F2"><span class="em">📘</span></div><span id="sl-f">الدخول بـ Facebook</span></button>
+      <button class="sl-btn" onclick="socialLogin('Apple')"><div class="sl-ic" style="background:#000;border:1px solid #333"><span class="em">🍎</span></div><span id="sl-a">الدخول بـ Apple</span></button>
+    </div>
+    <div class="mdivider"><span id="m-or">أو</span></div>
+    <input class="m-input" type="email" id="m-email" placeholder="البريد الإلكتروني..."/>
+    <button class="m-submit" onclick="emailLogin()" id="m-submit">متابعة</button>
+  </div>
+</div>
+
+<!-- CART -->
+<div class="cart-ovl" id="cartOvl" onclick="closeCart()"></div>
+<div class="cart-drw" id="cartDrw">
+  <div class="cart-hd"><h2 id="cart-t"><span class="em">🛒</span> سلة التسوق</h2><button class="cart-x" onclick="closeCart()"><span class="em">✕</span></button></div>
+  <div class="cart-list" id="cartList"><div class="cart-empty-wrap"><div class="cart-empty-ic"><span class="em">🛒</span></div><div id="cart-empty">سلتك فارغة</div></div></div>
+  <div class="cart-ft"><div class="cart-tot"><span class="ct-lbl" id="ct-lbl">الإجمالي</span><span class="ct-pr" id="cartTot">$0.00</span></div><button class="cart-co" id="cart-co" onclick="toast('🛍️',lang==='ar'?'سيتم تحويلك للمنصة...':'Redirecting...')">إتمام الشراء <span class="em">🚀</span></button></div>
+</div>
+
+<!-- SHARE POPUP -->
+<div class="share-pop" id="sharePop">
+  <div class="sp-title"><span id="sp-t"><span class="em">📤</span> شارك</span><button class="sp-x" onclick="closeSharePop()"><span class="em">✕</span></button></div>
+  <div class="sp-grid" id="spGrid"></div>
+  <div class="sp-link-row"><input class="sp-link-inp" id="spLink" readonly/><button class="sp-copy" onclick="copyLink()" id="sp-copy">نسخ</button></div>
+</div>
+
+<!-- MOBILE BOTTOM NAV -->
+<div class="mob-nav" id="mobNav">
+  <div class="mob-nav-inner">
+    <button class="mob-nav-btn active" id="mn-home" onclick="goPage('home');setMobNav('home')">
+      <span class="mn-ic">🏠</span><span id="mn-home-lbl">Home</span>
+    </button>
+    <button class="mob-nav-btn" id="mn-search" onclick="document.getElementById('aiInp').focus();goPage('home')">
+      <span class="mn-ic">🔍</span><span id="mn-search-lbl">Search</span>
+    </button>
+    <button class="mob-nav-btn" id="mn-cart" onclick="openCart()">
+      <span class="mn-ic">🛒</span><span id="mn-cart-lbl">Cart</span>
+    </button>
+    <button class="mob-nav-btn" id="mn-about" onclick="goPage('about');setMobNav('about')">
+      <span class="mn-ic">ℹ️</span><span id="mn-about-lbl">About</span>
+    </button>
+    <button class="mob-nav-btn" id="mn-contact" onclick="goPage('contact');setMobNav('contact')">
+      <span class="mn-ic">📧</span><span id="mn-contact-lbl">Contact</span>
+    </button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toastEl"><div class="toast-ic" id="toastIc"><span class="em">✅</span></div><div class="toast-msg" id="toastMsg"></div></div>
+
+<script>
+// ══ CONFIG ══
+// ⚠️ تنبيه أمني: غيّر مفتاح Gemini من: https://aistudio.google.com/app/apikey
+// ⚠️ Security: Replace Gemini key from: https://aistudio.google.com/app/apikey
+const CFG={
+  GEMINI_KEY:'AIzaSyArajl8PrB-aGxuKmiZhgvVT5FfIq_bPEU',
+  AMZ_TAG:'YOUR_TRACKING_ID-20',
+  GOOGLE_API_KEY:'AIzaSyBtx9REuE7kLBnM77aDKs3JTuUNq2wFmBQ',
+  GOOGLE_CX:'2349a4986860b4795',
+  STORE:'SOUQAI',
+  URL:location.href
+};
+
+// ══ STATE ══
+let lang='en',cart=[],products=[],platA=true,platE=true,secs=8*3600+45*60+30;
+
+// ══ PAGES ══
+// ══ PRODUCT SHOWCASE ══
+const SHOWCASE_PRODUCTS = [
+  // Electronics
+  {cat:'electronics',name:'Sony WH-1000XM5',nameAr:'سماعات سوني',price:278,disc:20,plat:'a',q:'sony wh1000xm5 headphones',amz:'https://www.amazon.com/s?k=Sony+WH-1000XM5',ali:'https://www.aliexpress.com/wholesale?SearchText=sony+wh1000xm5'},
+  {cat:'electronics',name:'Apple AirPods Pro',nameAr:'ايربودز برو',price:189,disc:15,plat:'a',q:'apple airpods pro 2',amz:'https://www.amazon.com/s?k=Apple+AirPods+Pro',ali:'https://www.aliexpress.com/wholesale?SearchText=airpods+pro'},
+  {cat:'electronics',name:'Samsung Galaxy S24',nameAr:'سامسونج S24',price:799,disc:10,plat:'b',q:'samsung galaxy s24',amz:'https://www.amazon.com/s?k=Samsung+Galaxy+S24',ali:'https://www.aliexpress.com/wholesale?SearchText=samsung+galaxy+s24'},
+  {cat:'electronics',name:'iPad Pro M4',nameAr:'آيباد برو M4',price:999,disc:5,plat:'a',q:'ipad pro m4 tablet',amz:'https://www.amazon.com/s?k=iPad+Pro+M4',ali:'https://www.aliexpress.com/wholesale?SearchText=ipad+pro+m4'},
+  {cat:'electronics',name:'JBL Bluetooth Speaker',nameAr:'سماعة JBL',price:89,disc:31,plat:'b',q:'jbl flip 6 speaker',amz:'https://www.amazon.com/s?k=JBL+Flip+6',ali:'https://www.aliexpress.com/wholesale?SearchText=jbl+flip+6'},
+  {cat:'electronics',name:'Gaming Mechanical Keyboard',nameAr:'كيبورد جيمينج',price:79,disc:25,plat:'b',q:'gaming mechanical keyboard rgb',amz:'https://www.amazon.com/s?k=gaming+mechanical+keyboard',ali:'https://www.aliexpress.com/wholesale?SearchText=gaming+mechanical+keyboard'},
+  {cat:'electronics',name:'4K Webcam HD',nameAr:'كاميرا ويب 4K',price:49,disc:38,plat:'e',q:'4k webcam hd usb',amz:'https://www.amazon.com/s?k=4k+webcam',ali:'https://www.aliexpress.com/wholesale?SearchText=4k+webcam+hd'},
+  {cat:'electronics',name:'Smart LED TV 55"',nameAr:'تلفزيون ذكي 55 بوصة',price:399,disc:30,plat:'b',q:'smart led tv 55 inch 4k',amz:'https://www.amazon.com/s?k=55+inch+4k+smart+tv',ali:'https://www.aliexpress.com/wholesale?SearchText=55+inch+smart+tv+4k'},
+  // Fashion
+  {cat:'fashion',name:'Nike Air Max 270',nameAr:'نايك اير ماكس',price:129,disc:20,plat:'a',q:'nike air max 270 shoes',amz:'https://www.amazon.com/s?k=Nike+Air+Max+270',ali:'https://www.aliexpress.com/wholesale?SearchText=nike+air+max+270'},
+  {cat:'fashion',name:'Leather Handbag',nameAr:'حقيبة جلد فاخرة',price:59,disc:45,plat:'e',q:'leather handbag women',amz:'https://www.amazon.com/s?k=leather+handbag+women',ali:'https://www.aliexpress.com/wholesale?SearchText=leather+handbag+women'},
+  {cat:'fashion',name:'Levi\'s 501 Jeans',nameAr:'جينز ليفايز 501',price:69,disc:15,plat:'a',q:'levis 501 original jeans',amz:'https://www.amazon.com/s?k=Levis+501+jeans',ali:'https://www.aliexpress.com/wholesale?SearchText=levis+501+jeans'},
+  {cat:'fashion',name:'Luxury Sunglasses',nameAr:'نظارات شمسية فاخرة',price:29,disc:60,plat:'e',q:'designer sunglasses uv400',amz:'https://www.amazon.com/s?k=designer+sunglasses',ali:'https://www.aliexpress.com/wholesale?SearchText=luxury+sunglasses+uv400'},
+  {cat:'fashion',name:'Sports Hoodie',nameAr:'هودي رياضي',price:39,disc:35,plat:'b',q:'sports hoodie men fleece',amz:'https://www.amazon.com/s?k=sports+hoodie',ali:'https://www.aliexpress.com/wholesale?SearchText=sports+hoodie+fleece'},
+  {cat:'fashion',name:'Smart Watch Band',nameAr:'حزام ساعة ذكية',price:12,disc:50,plat:'e',q:'smart watch band replacement',amz:'https://www.amazon.com/s?k=smart+watch+band',ali:'https://www.aliexpress.com/wholesale?SearchText=smart+watch+band'},
+  // Home
+  {cat:'home',name:'Robot Vacuum Cleaner',nameAr:'مكنسة روبوت',price:199,disc:35,plat:'b',q:'robot vacuum cleaner smart',amz:'https://www.amazon.com/s?k=robot+vacuum+cleaner',ali:'https://www.aliexpress.com/wholesale?SearchText=robot+vacuum+cleaner'},
+  {cat:'home',name:'Coffee Maker Machine',nameAr:'ماكينة قهوة',price:79,disc:28,plat:'a',q:'coffee maker machine espresso',amz:'https://www.amazon.com/s?k=coffee+maker+machine',ali:'https://www.aliexpress.com/wholesale?SearchText=coffee+maker+espresso'},
+  {cat:'home',name:'LED Strip Lights 10m',nameAr:'إضاءة LED شريطية',price:18,disc:55,plat:'e',q:'led strip lights rgb 10m',amz:'https://www.amazon.com/s?k=led+strip+lights+10m',ali:'https://www.aliexpress.com/wholesale?SearchText=led+strip+lights+rgb+10m'},
+  {cat:'home',name:'Air Purifier HEPA',nameAr:'منقي هواء HEPA',price:89,disc:30,plat:'b',q:'air purifier hepa filter',amz:'https://www.amazon.com/s?k=air+purifier+hepa',ali:'https://www.aliexpress.com/wholesale?SearchText=air+purifier+hepa+filter'},
+  {cat:'home',name:'Smart Desk Lamp',nameAr:'مصباح مكتب ذكي',price:34,disc:40,plat:'e',q:'smart desk lamp led touch',amz:'https://www.amazon.com/s?k=smart+desk+lamp',ali:'https://www.aliexpress.com/wholesale?SearchText=smart+desk+lamp+led'},
+  // Sports
+  {cat:'sports',name:'Yoga Mat Premium',nameAr:'حصيرة يوغا ممتازة',price:28,disc:45,plat:'e',q:'yoga mat premium thick',amz:'https://www.amazon.com/s?k=yoga+mat+premium',ali:'https://www.aliexpress.com/wholesale?SearchText=yoga+mat+premium+thick'},
+  {cat:'sports',name:'Resistance Bands Set',nameAr:'أربطة مقاومة',price:19,disc:50,plat:'e',q:'resistance bands set workout',amz:'https://www.amazon.com/s?k=resistance+bands+set',ali:'https://www.aliexpress.com/wholesale?SearchText=resistance+bands+set'},
+  {cat:'sports',name:'Running Shoes Men',nameAr:'حذاء جري رجالي',price:65,disc:30,plat:'b',q:'running shoes men lightweight',amz:'https://www.amazon.com/s?k=running+shoes+men',ali:'https://www.aliexpress.com/wholesale?SearchText=running+shoes+men+lightweight'},
+  {cat:'sports',name:'Fitness Jump Rope',nameAr:'حبل قفز رياضي',price:15,disc:50,plat:'e',q:'fitness jump rope speed',amz:'https://www.amazon.com/s?k=fitness+jump+rope',ali:'https://www.aliexpress.com/wholesale?SearchText=fitness+jump+rope+speed'},
+  // Beauty
+  {cat:'beauty',name:'Vitamin C Serum',nameAr:'سيروم فيتامين C',price:24,disc:40,plat:'b',q:'vitamin c serum face skin',amz:'https://www.amazon.com/s?k=vitamin+c+serum',ali:'https://www.aliexpress.com/wholesale?SearchText=vitamin+c+serum+face'},
+  {cat:'beauty',name:'Electric Face Brush',nameAr:'فرشاة وجه كهربائية',price:29,disc:55,plat:'e',q:'electric face cleansing brush',amz:'https://www.amazon.com/s?k=electric+face+brush',ali:'https://www.aliexpress.com/wholesale?SearchText=electric+face+cleansing+brush'},
+  {cat:'beauty',name:'Hair Dryer Professional',nameAr:'مجفف شعر احترافي',price:49,disc:35,plat:'b',q:'professional hair dryer 2000w',amz:'https://www.amazon.com/s?k=professional+hair+dryer',ali:'https://www.aliexpress.com/wholesale?SearchText=professional+hair+dryer+2000w'},
+  // Books
+  {cat:'books',name:'Atomic Habits',nameAr:'العادات الذرية',price:14,disc:20,plat:'a',q:'atomic habits james clear book',amz:'https://www.amazon.com/s?k=Atomic+Habits+James+Clear',ali:'https://www.aliexpress.com/wholesale?SearchText=atomic+habits+book'},
+  {cat:'books',name:'Rich Dad Poor Dad',nameAr:'أبي الغني أبي الفقير',price:12,disc:25,plat:'a',q:'rich dad poor dad book',amz:'https://www.amazon.com/s?k=Rich+Dad+Poor+Dad',ali:'https://www.aliexpress.com/wholesale?SearchText=rich+dad+poor+dad+book'},
+];
+
+let currentCat='all';
+let showcasePage=0;
+const SHOWCASE_PER_PAGE=12;
+
+function getShowcaseItems(){
+  return currentCat==='all' ? SHOWCASE_PRODUCTS : SHOWCASE_PRODUCTS.filter(p=>p.cat===currentCat);
+}
+
+function renderShowcase(append=false){
+  const grid=document.getElementById('showcaseGrid');
+  const items=getShowcaseItems();
+  const start=append?showcasePage*SHOWCASE_PER_PAGE:0;
+  const end=start+SHOWCASE_PER_PAGE;
+  const slice=items.slice(start,end);
+
+  if(!append) grid.innerHTML='';
+
+  slice.forEach((p,i)=>{
+    const globalIdx=start+i;
+    const isTall=(globalIdx%7===3);
+    const isWide=(globalIdx%9===0 && globalIdx>0);
+    const cls=['sc-item',isTall?'tall':'',isWide?'wide':''].filter(Boolean).join(' ');
+    const url=p.plat==='e'?p.ali:p.amz;
+    const platCls=p.plat;
+    const platLbl=p.plat==='a'?'Amazon':p.plat==='e'?'AliExpress':'AMZ+ALI';
+    const el=document.createElement('div');
+    el.className=cls;
+    el.innerHTML=`
+      <a href="${url}" target="_blank" rel="noopener noreferrer">
+        <div class="sc-img-wrap">
+          <div class="sc-img-sk" id="scsk-${globalIdx}"></div>
+          <div class="sc-img-fb" id="scfb-${globalIdx}">🛍️</div>
+          <img id="scimg-${globalIdx}" alt="${p.name}" class="sc-img"/>
+          <div class="sc-overlay">
+            <div class="sc-name">${lang==='ar'?p.nameAr:p.name}</div>
+            <div class="sc-btm">
+              <div>
+                <span class="sc-price">$${p.price}</span>
+                ${p.disc?`<span class="sc-disc">-${p.disc}%</span>`:''}
+              </div>
+              <span class="sc-plat ${platCls}">${platLbl}</span>
+            </div>
+          </div>
+        </div>
+      </a>
+      <button class="sc-wish" onclick="event.stopPropagation();toast('❤️',lang==='ar'?'تمت الإضافة للمفضلة':'Added to wishlist')" title="Wishlist">❤️</button>`;
+    grid.appendChild(el);
+    // Set opacity for transition
+    const imgEl=document.getElementById('scimg-'+globalIdx);
+    if(imgEl){imgEl.style.opacity='0';imgEl.style.transition='opacity .35s';}
+    // Load with Google-first strategy (stagger to avoid rate limits)
+    setTimeout(()=>loadShowcaseImage(globalIdx,p.q), i*120);
+  });
+
+  // Show/hide "more" button
+  const moreBtn=document.getElementById('showcaseMore');
+  if(moreBtn) moreBtn.style.display=end>=items.length?'none':'block';
+}
+
+
+function filterCat(cat,btn){
+  currentCat=cat;
+  showcasePage=0;
+  document.querySelectorAll('.cat-tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderShowcase();
+}
+
+function loadMoreShowcase(){
+  showcasePage++;
+  renderShowcase(true);
+}
+
+
+let pageHistory=['home'];
+let currentPage='home';
+
+function goPage(id){
+  if(id!==currentPage){
+    pageHistory.push(currentPage);
+    if(pageHistory.length>20) pageHistory.shift();
+  }
+  currentPage=id;
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  document.querySelectorAll('.nav-link').forEach(b=>b.classList.remove('active'));
+  const nl=document.getElementById('nl-'+id);if(nl)nl.classList.add('active');
+  // Show/hide back button
+  const bb=document.getElementById('back-btn');
+  if(bb) bb.style.display=pageHistory.length>1&&pageHistory[pageHistory.length-1]!==id?'flex':'none';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function goBack(){
+  if(pageHistory.length>1){
+    const prev=pageHistory.pop();
+    currentPage=prev;
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+    document.getElementById('page-'+prev).classList.add('active');
+    document.querySelectorAll('.nav-link').forEach(b=>b.classList.remove('active'));
+    const nl=document.getElementById('nl-'+prev);if(nl)nl.classList.add('active');
+    setMobNav(prev);
+    const bb=document.getElementById('back-btn');
+    if(bb) bb.style.display=pageHistory.length>1?'flex':'none';
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+}
+
+function setMobNav(id){
+  document.querySelectorAll('.mob-nav-btn').forEach(b=>b.classList.remove('active'));
+  const btn=document.getElementById('mn-'+id);if(btn)btn.classList.add('active');
+}
+
+// Browser back button support
+window.addEventListener('popstate',()=>goBack());
+
+// ══ TRANSLATIONS ══
+const T={
+ar:{
+  'hp-live':'مباشر الآن','hero-h1':'أفضل <span class="hi">صفقة</span> بين<br>Amazon & AliExpress',
+  'hero-desc':'الذكاء الاصطناعي يبحث في منصتين بنفس الوقت ويعرض لك أفضل سعر فوراً. شارك ما تجده مع أصدقائك.',
+  'hero-lbl':'ابحث الآن','live-lbl':'مباشر','live-title':'مقارنة الأسعار',
+  's1':'منتج متاح','s2':'أقصى توفير','s3':'دولة شحن','s4':'دعم ذكي',
+  'ct-alt':'متاح','ct-best':'✓ أفضل سعر','cta-lbl':'ابحث وقارن الآن',
+  'proof-t':'<span>+14,200</span> تسوّقوا اليوم',
+  'urg-h':'عرض اليوم ينتهي خلال:','urg-p':'خصومات حتى 70% على آلاف المنتجات',
+  'cdl-h':'ساعة','cdl-m':'دقيقة','cdl-s':'ثانية',
+  'tr1':'شراء آمن 100%','tr1d':'روابط رسمية مباشرة','tr2':'بحث بالذكاء الاصطناعي',
+  'tr2d':'نتائج دقيقة ومخصصة','tr3':'شارك واكسب','tr3d':'WhatsApp, TikTok, Instagram...',
+  'tr4':'أفضل سعر مضمون','tr4d':'مقارنة فورية بين المنصتين',
+  'sec-tag':'🤖 البحث الذكي','sec-title':'اسأل الـ AI عن <em>أي منتج</em>',
+  'sec-sub':'صف ما تبحث عنه — سيجد الذكاء الاصطناعي أفضل المنتجات من Amazon وAliExpress',
+  'ai-t':'مساعد التسوق الذكي','ai-st':'سأجد لك أفضل المنتجات وأقل الأسعار',
+  'ai-lbl':'ابحث','pt-lbl':'البحث في:','load-msg':'جارٍ البحث في Amazon وAliExpress...',
+  'resp-t':'تحليل الذكاء الاصطناعي',
+  'sr-r':'الأنسب','sr-a':'الأرخص','sr-d':'الأغلى','sr-rt':'الأعلى تقييماً',
+  'promo-tag':'🔥 عروض حصرية','promo-title':'وفّر أكثر مع <em>SOUQAI</em>',
+  'promo-sub':'الذكاء الاصطناعي يقارن ويوفر لك أفضل صفقة في ثوانٍ',
+  'soc-tag':'📱 شارك مع أصدقائك','soc-title':'شارك <em>أفضل الصفقات</em>',
+  'soc-sub':'أرسل أفضل العروض عبر WhatsApp, Instagram, TikTok وكل منصات التواصل',
+  'ss-t':'📤 شارك المتجر الآن','ss-p':'اكسب عمولة على كل شراء يأتي عبر رابطك',
+  'ugc-tag':'⭐ آراء المشترين','ugc-title':'ماذا قال <em>عملاؤنا</em>',
+  'loginTxt':'دخول','m-sub':'سجّل دخولك للوصول لأفضل العروض',
+  'sl-g':'الدخول بـ Google','sl-f':'الدخول بـ Facebook','sl-a':'الدخول بـ Apple',
+  'm-or':'أو','m-submit':'متابعة','cart-t':'🛒 سلة التسوق','ct-lbl':'الإجمالي',
+  'cart-co':'إتمام الشراء 🚀','cart-empty':'سلتك فارغة','sp-t':'📤 شارك','sp-copy':'نسخ',
+  'es-t':'ابدأ البحث الآن','es-p':'اكتب اسم المنتج وسيجد الذكاء الاصطناعي أفضل العروض','es-btn':'جرّب: إلكترونيات',
+  'fc1':'روابط سريعة','fc2':'المنصات','fc3':'الدعم',
+  'fl1':'الرئيسية','fl2':'عن الموقع','fl3':'تواصل معنا','fl4':'Amazon Affiliate','fl5':'اتصل بنا','fl6':'سياسة الخصوصية','fl7':'الشروط والأحكام',
+  'fd':'متجر ذكي يجمع Amazon وAliExpress مدعوم بالذكاء الاصطناعي.',
+  'fcopy':'© 2024 SOUQAI — جميع الحقوق محفوظة',
+  'faff':'* نشارك في برنامج Amazon Associates وAliExpress Affiliate.',
+  'ab-tag':'🚀 من نحن','ab-h1':'متجر ذكي يجمع <em>أفضل العروض</em>',
+  'ab-p':'SOUQAI هو منصة مقارنة أسعار مدعومة بالذكاء الاصطناعي، تجمع Amazon وAliExpress في مكان واحد.',
+  'as1':'منتج متاح','as2':'أقصى توفير','as3':'دولة شحن','as4':'مستخدم راضٍ',
+  'ac1-t':'بحث بالذكاء الاصطناعي','ac2-t':'مقارنة الأسعار الفورية','ac3-t':'مشاركة سهلة',
+  'ac4-t':'شراء آمن','ac5-t':'شحن عالمي','ac6-t':'مجتمع المشترين',
+  'ab-sh-t':'انضم إلينا على مواقع التواصل','ab-sh-p':'تابعنا لأحدث العروض والصفقات يومياً',
+  'ct-h1':'تواصل <em>معنا</em>','ct-sub':'هل لديك سؤال أو اقتراح؟ نحن هنا للمساعدة.',
+  'cf-name':'الاسم الكامل','cf-email':'البريد الإلكتروني','cf-subj':'الموضوع','cf-msg':'رسالتك','cf-send':'📤 إرسال الرسالة',
+  'ci1-t':'واتساب','ci1-p':'متاح 24/7','ci2-t':'البريد الإلكتروني','ci2-p':'نرد خلال 24 ساعة','ci3-t':'السوشيال ميديا','ci3-p':'تابعنا على كل المنصات',
+  'nl-home':'الرئيسية','nl-about':'عن الموقع','nl-contact':'تواصل','langBtn':'EN','back-lbl':'رجوع',
+},
+en:{
+  'hp-live':'Live Now','hero-h1':'Best <span class="hi">Deal</span> Between<br>Amazon & AliExpress',
+  'hero-desc':'Our AI searches both platforms simultaneously and shows you the best price instantly. Share with friends on any social network.',
+  'hero-lbl':'Search Now','live-lbl':'LIVE','live-title':'Price Comparison',
+  's1':'Products','s2':'Max Savings','s3':'Countries','s4':'AI Support',
+  'ct-alt':'Available','ct-best':'✓ Best Price','cta-lbl':'Search & Compare Now',
+  'proof-t':'<span>+14,200</span> shopped today',
+  'urg-h':"Today's deal ends in:",'urg-p':'Up to 70% off thousands of products',
+  'cdl-h':'Hours','cdl-m':'Min','cdl-s':'Sec',
+  'tr1':'100% Secure','tr1d':'Official direct links','tr2':'AI-Powered Search',
+  'tr2d':'Precise personalized results','tr3':'Share & Earn','tr3d':'WhatsApp, TikTok, Instagram...',
+  'tr4':'Best Price Guaranteed','tr4d':'Instant platform comparison',
+  'sec-tag':'🤖 Smart Search','sec-title':'Ask AI About <em>Any Product</em>',
+  'sec-sub':"Describe what you need — AI finds the best deals from Amazon & AliExpress",
+  'ai-t':'AI Shopping Assistant','ai-st':"I'll find you the best products at the lowest prices",
+  'ai-lbl':'Search','pt-lbl':'Search in:','load-msg':'Searching Amazon & AliExpress...',
+  'resp-t':'AI Analysis',
+  'sr-r':'Relevance','sr-a':'Cheapest','sr-d':'Most Expensive','sr-rt':'Top Rated',
+  'promo-tag':'🔥 Exclusive Deals','promo-title':'Save More with <em>SOUQAI</em>',
+  'promo-sub':'AI compares and finds you the best deal in seconds',
+  'soc-tag':'📱 Share With Friends','soc-title':'Share <em>Best Deals</em>',
+  'soc-sub':'Send the best offers via WhatsApp, Instagram, TikTok & all social platforms',
+  'ss-t':'📤 Share the Store','ss-p':'Earn commission on every purchase through your link',
+  'ugc-tag':'⭐ Customer Reviews','ugc-title':'What Our <em>Customers</em> Say',
+  'loginTxt':'Sign In','m-sub':'Sign in to access personalized deals',
+  'sl-g':'Sign in with Google','sl-f':'Sign in with Facebook','sl-a':'Sign in with Apple',
+  'm-or':'or','m-submit':'Continue','cart-t':'🛒 Shopping Cart','ct-lbl':'Total',
+  'cart-co':'Checkout 🚀','cart-empty':'Your cart is empty','sp-t':'📤 Share','sp-copy':'Copy',
+  'es-t':'Start Searching','es-p':'Type a product name and AI will find the best deals','es-btn':'Try: Electronics',
+  'fc1':'Quick Links','fc2':'Platforms','fc3':'Support',
+  'fl1':'Home','fl2':'About','fl3':'Contact','fl4':'Amazon Affiliate','fl5':'Contact Us','fl6':'Privacy Policy','fl7':'Terms',
+  'fd':'Smart store combining Amazon & AliExpress powered by AI.',
+  'fcopy':'© 2024 SOUQAI — All Rights Reserved',
+  'faff':'* We participate in Amazon Associates & AliExpress Affiliate programs.',
+  'ab-tag':'🚀 About Us','ab-h1':'Smart Store with <em>Best Deals</em>',
+  'ab-p':'SOUQAI is an AI-powered price comparison platform combining Amazon & AliExpress in one place.',
+  'as1':'Products','as2':'Max Savings','as3':'Countries','as4':'Happy Users',
+  'ac1-t':'AI-Powered Search','ac2-t':'Instant Price Comparison','ac3-t':'Easy Sharing',
+  'ac4-t':'Secure Shopping','ac5-t':'Global Shipping','ac6-t':'Buyer Community',
+  'ab-sh-t':'Follow Us on Social Media','ab-sh-p':'Stay updated with the latest deals daily',
+  'ct-h1':'Contact <em>Us</em>','ct-sub':'Have a question or suggestion? We\'re here to help.',
+  'cf-name':'Full Name','cf-email':'Email Address','cf-subj':'Subject','cf-msg':'Your Message','cf-send':'📤 Send Message',
+  'ci1-t':'WhatsApp','ci1-p':'Available 24/7','ci2-t':'Email','ci2-p':'Reply within 24h','ci3-t':'Social Media','ci3-p':'Follow us everywhere',
+  'nl-home':'Home','nl-about':'About','nl-contact':'Contact','langBtn':'عربي','back-lbl':'Back',
+}};
+
+function applyLang(){
+  const t=T[lang];
+  Object.keys(t).forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML=t[id];});
+  const r=document.getElementById('R');
+  r.setAttribute('lang',lang);r.setAttribute('dir',lang==='ar'?'rtl':'ltr');
+  // quick tags
+  const qt=document.getElementById('qtags');
+  if(lang==='ar'){qt.innerHTML='<button class="qtag" onclick="doSearch(\'سماعات بلوتوث\')">🎧 سماعات</button><button class="qtag" onclick="doSearch(\'ساعة ذكية\')">⌚ ساعات</button><button class="qtag" onclick="doSearch(\'هاتف ذكي\')">📱 هواتف</button><button class="qtag" onclick="doSearch(\'ملابس\')">👗 ملابس</button><button class="qtag" onclick="doSearch(\'كتب\')">📚 كتب</button>';}
+  else{qt.innerHTML='<button class="qtag" onclick="doSearch(\'headphones\')">🎧 Headphones</button><button class="qtag" onclick="doSearch(\'smartwatch\')">⌚ Watches</button><button class="qtag" onclick="doSearch(\'phone\')">📱 Phones</button><button class="qtag" onclick="doSearch(\'clothing\')">👗 Clothing</button><button class="qtag" onclick="doSearch(\'books\')">📚 Books</button>';}
+  renderUGC();
+  if(products.length)renderProds(products);
+}
+function toggleLang(){lang=lang==='ar'?'en':'ar';applyLang();}
+
+// ══ COUNTDOWN ══
+function tick(){
+  if(secs<=0)return;secs--;
+  const h=Math.floor(secs/3600),m=Math.floor((secs%3600)/60),s=secs%60;
+  document.getElementById('cd-h').textContent=String(h).padStart(2,'0');
+  document.getElementById('cd-m').textContent=String(m).padStart(2,'0');
+  document.getElementById('cd-s').textContent=String(s).padStart(2,'0');
+}
+setInterval(tick,1000);
+
+// ══ SEARCH ══
+function navSearch(){const q=document.getElementById('navInp').value.trim();if(q)doSearch(q);}
+function triggerSearch(){const q=document.getElementById('heroInp').value.trim();if(q)doSearch(q);}
+function doSearch(q){
+  document.getElementById('aiInp').value=q;
+  document.getElementById('heroInp').value=q;
+  document.getElementById('navInp').value=q;
+  goPage('home');
+  document.querySelector('.sec').scrollIntoView({behavior:'smooth'});
+  setTimeout(runSearch,350);
+}
+function togglePlat(p){
+  if(p==='a'){platA=!platA;document.getElementById('tog-a').classList.toggle('on-a',platA);}
+  else{platE=!platE;document.getElementById('tog-e').classList.toggle('on-e',platE);}
+}
+
+// ══ AI SEARCH (Gemini) ══
+async function runSearch(){
+  const q=document.getElementById('aiInp').value.trim();if(!q)return;
+  const btn=document.getElementById('aiBtn');btn.disabled=true;
+  document.getElementById('aiLoad').classList.add('show');
+  document.getElementById('aiResp').classList.remove('show');
+  document.getElementById('emptyState').style.display='none';
+  document.getElementById('pgrid').innerHTML='';
+  document.getElementById('toolbar').style.display='none';
+
+  const prompt=`You are a shopping assistant for an e-commerce comparison site.
+The user is searching for: "${q}"
+Respond ONLY with a valid JSON object (no markdown, no explanation, no backticks).
+Format exactly:
+{"analysis":"2-3 sentence shopping advice in the SAME language as the query","products":[{"emoji":"single emoji","name":"Product Name in English","nameAr":"اسم المنتج بالعربية","category":"Category","categoryAr":"الفئة بالعربية","platform":"amazon or aliexpress or both","priceUSD":29.99,"oldPriceUSD":49.99,"discount":40,"rating":4.5,"reviews":2134,"amazonUrl":"https://www.amazon.com/s?k=${encodeURIComponent(q)}+KEYWORDS","aliUrl":"https://www.aliexpress.com/wholesale?SearchText=${encodeURIComponent(q)}+KEYWORDS","badge":"Best Seller or Top Rated or Sale or empty string"}]}
+Rules: Generate EXACTLY 8 products. Make prices realistic. Mix platforms (some amazon, some aliexpress, some both). Add real searchable keywords in URLs.`;
+
+  let parsed=null;
+  try{
+    const ctrl=new AbortController();
+    const tid=setTimeout(()=>ctrl.abort(),12000);
+    const res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${CFG.GEMINI_KEY}`,{
+      method:'POST',signal:ctrl.signal,
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{temperature:0.7,maxOutputTokens:2048}})
+    });
+    clearTimeout(tid);
+    if(res.ok){
+      const d=await res.json();
+      const raw=(d.candidates?.[0]?.content?.parts?.[0]?.text||'').replace(/```json|```/g,'').trim();
+      if(raw)try{parsed=JSON.parse(raw);}catch(e){console.warn('Parse error',e);}
+      if(d.error)console.warn('Gemini:',d.error.message);
+    }
+  }catch(e){console.warn('Fetch error:',e.message);}
+
+  document.getElementById('aiLoad').classList.remove('show');
+  document.getElementById('aiResp').classList.add('show');
+
+  if(parsed?.products?.length){
+    document.getElementById('respTxt').textContent=parsed.analysis||'';
+    products=parsed.products;
+  }else{
+    products=makeFallback(q);
+    document.getElementById('respTxt').textContent=lang==='ar'
+      ?`🔍 نتائج لـ "${q}" — اضغط للشراء مباشرة من Amazon أو AliExpress`
+      :`🔍 Results for "${q}" — click to buy directly from Amazon or AliExpress`;
+  }
+  renderProds(products);
+  btn.disabled=false;
+}
+
+// ══ FALLBACK ══
+function aUrl(k){const t=CFG.AMZ_TAG!=='YOUR_TRACKING_ID-20'?`&tag=${CFG.AMZ_TAG}`:'';return`https://www.amazon.com/s?k=${encodeURIComponent(k)}${t}`;}
+function eUrl(k){return`https://www.aliexpress.com/wholesale?SearchText=${encodeURIComponent(k)}`;}
+
+function makeFallback(q){
+  return[
+    {emoji:'🎧',name:`${q} Premium`,nameAr:`${q} ممتاز`,category:'Electronics',categoryAr:'إلكترونيات',platform:'both',priceUSD:34.99,oldPriceUSD:59.99,discount:42,rating:4.6,reviews:3421,amazonUrl:aUrl(q+' premium'),aliUrl:eUrl(q),badge:'Best Seller'},
+    {emoji:'⭐',name:`${q} Pro`,nameAr:`${q} برو`,category:'Electronics',categoryAr:'إلكترونيات',platform:'amazon',priceUSD:59.99,oldPriceUSD:89.99,discount:33,rating:4.8,reviews:7821,amazonUrl:aUrl(q+' pro'),aliUrl:eUrl(q),badge:'Top Rated'},
+    {emoji:'💎',name:`${q} Ultra`,nameAr:`${q} الفائق`,category:'Electronics',categoryAr:'إلكترونيات',platform:'aliexpress',priceUSD:24.99,oldPriceUSD:44.99,discount:44,rating:4.4,reviews:1204,amazonUrl:aUrl(q),aliUrl:eUrl(q+' ultra'),badge:'Sale'},
+    {emoji:'🚀',name:`${q} X Series`,nameAr:`${q} سلسلة X`,category:'Electronics',categoryAr:'إلكترونيات',platform:'both',priceUSD:79.99,oldPriceUSD:119.99,discount:33,rating:4.7,reviews:5632,amazonUrl:aUrl(q+' series'),aliUrl:eUrl(q+' series'),badge:''},
+    {emoji:'🌟',name:`${q} Lite`,nameAr:`${q} لايت`,category:'Electronics',categoryAr:'إلكترونيات',platform:'aliexpress',priceUSD:15.99,oldPriceUSD:29.99,discount:47,rating:4.2,reviews:892,amazonUrl:aUrl(q+' lite'),aliUrl:eUrl(q+' cheap'),badge:'Sale'},
+    {emoji:'🏆',name:`${q} Plus`,nameAr:`${q} بلس`,category:'Electronics',categoryAr:'إلكترونيات',platform:'amazon',priceUSD:44.99,oldPriceUSD:64.99,discount:31,rating:4.5,reviews:2109,amazonUrl:aUrl(q+' plus'),aliUrl:eUrl(q),badge:''},
+    {emoji:'✨',name:`Mini ${q}`,nameAr:`${q} مصغّر`,category:'Electronics',categoryAr:'إلكترونيات',platform:'aliexpress',priceUSD:19.99,oldPriceUSD:34.99,discount:43,rating:4.3,reviews:654,amazonUrl:aUrl('mini '+q),aliUrl:eUrl(q+' mini'),badge:''},
+    {emoji:'🔥',name:`${q} Deal`,nameAr:`${q} عرض`,category:'Electronics',categoryAr:'إلكترونيات',platform:'both',priceUSD:29.99,oldPriceUSD:54.99,discount:45,rating:4.4,reviews:1876,amazonUrl:aUrl(q+' deal'),aliUrl:eUrl(q+' deal'),badge:'Sale'},
+  ];
+}
+
+// ══ IMAGE FETCHING ══
+const imgCache={};
+let googleDailyCount=0;
+const GOOGLE_DAILY_LIMIT=95; // stay under 100
+
+// ── Strategy 1: Google Custom Search Images (real product photos) ──
+async function fetchGoogleImage(query){
+  if(!CFG.GOOGLE_API_KEY||CFG.GOOGLE_API_KEY==='YOUR_GOOGLE_API_KEY') return null;
+  if(googleDailyCount>=GOOGLE_DAILY_LIMIT) return null;
+  const cacheKey='gimg:'+query;
+  if(imgCache[cacheKey]) return imgCache[cacheKey];
+  try{
+    const q=encodeURIComponent(query+' product white background');
+    const url=`https://www.googleapis.com/customsearch/v1?key=${CFG.GOOGLE_API_KEY}&cx=${CFG.GOOGLE_CX}&q=${q}&searchType=image&num=1&imgSize=medium&imgType=photo&safe=active`;
+    const res=await fetch(url);
+    if(!res.ok) return null;
+    const data=await res.json();
+    const imgUrl=data.items?.[0]?.link||null;
+    if(imgUrl){
+      imgCache[cacheKey]=imgUrl;
+      googleDailyCount++;
+      // Save count to avoid exceeding limit across sessions
+      try{sessionStorage.setItem('gdc',googleDailyCount);}catch(e){}
+    }
+    return imgUrl;
+  }catch(e){return null;}
+}
+
+// ── Strategy 2: Pexels API (free, high quality product photos) ──
+async function fetchPexelsImage(query){
+  // Uses Pexels free tier — no key needed for basic embed
+  const clean=query.replace(/[^\w\s]/g,'').trim().split(' ').slice(0,3).join('+');
+  // Use Pexels embed URL pattern
+  return`https://images.pexels.com/photos/search?query=${clean}`;
+}
+
+// ── Strategy 3: Unsplash (reliable fallback) ──
+function getUnsplashUrl(query){
+  const clean=encodeURIComponent(query.replace(/[^\w\s]/g,'').trim().split(' ').slice(0,3).join(' '));
+  return`https://source.unsplash.com/400x400/?${clean},product`;
+}
+
+// ── Strategy 4: DuckDuckGo image proxy ──
+function getDDGImageUrl(query){
+  const clean=encodeURIComponent(query.split(' ').slice(0,3).join(' ')+' product');
+  return`https://loremflickr.com/400/400/${clean}`;
+}
+
+// ── Main loader: tries Google → Unsplash → Emoji fallback ──
+async function loadProductImage(imgEl,fbEl,skEl,productName){
+  const done=()=>{if(skEl&&skEl.parentNode)skEl.remove();};
+
+  // Try Google Custom Search first (real product images)
+  const googleUrl=await fetchGoogleImage(productName);
+  if(googleUrl){
+    imgEl.src=googleUrl;
+    imgEl.onload=()=>{imgEl.classList.add('loaded');if(fbEl)fbEl.style.opacity='0';done();};
+    imgEl.onerror=()=>loadUnsplashFallback(imgEl,fbEl,done,productName);
+    return;
+  }
+
+  // Fallback to Unsplash
+  loadUnsplashFallback(imgEl,fbEl,done,productName);
+}
+
+function loadUnsplashFallback(imgEl,fbEl,done,productName){
+  const url=getUnsplashUrl(productName);
+  imgEl.src=url;
+  imgEl.onload=()=>{imgEl.classList.add('loaded');if(fbEl)fbEl.style.opacity='0';done();};
+  imgEl.onerror=()=>{
+    // Last resort: loremflickr
+    const url2=getDDGImageUrl(productName);
+    imgEl.src=url2;
+    imgEl.onload=()=>{imgEl.classList.add('loaded');if(fbEl)fbEl.style.opacity='0';done();};
+    imgEl.onerror=()=>done(); // keep emoji
+  };
+}
+
+async function loadMiniImage(imgEl,fbEl,skEl,name){
+  await loadProductImage(imgEl,fbEl,skEl,name);
+}
+
+// ── Showcase image loader (uses Google first) ──
+async function loadShowcaseImage(globalIdx,query){
+  const img=document.getElementById('scimg-'+globalIdx);
+  const fb=document.getElementById('scfb-'+globalIdx);
+  const sk=document.getElementById('scsk-'+globalIdx);
+  if(!img) return;
+
+  const done=()=>{if(sk&&sk.parentNode)sk.remove();};
+
+  const googleUrl=await fetchGoogleImage(query);
+  if(googleUrl){
+    img.src=googleUrl;
+    img.onload=()=>{img.style.opacity='1';if(fb)fb.style.display='none';done();};
+    img.onerror=()=>{
+      img.src=getUnsplashUrl(query);
+      img.onload=()=>{img.style.opacity='1';if(fb)fb.style.display='none';done();};
+      img.onerror=()=>done();
+    };
+    return;
+  }
+
+  // Unsplash fallback
+  img.src=getUnsplashUrl(query);
+  img.onload=()=>{img.style.opacity='1';if(fb)fb.style.display='none';done();};
+  img.onerror=()=>done();
+}
+
+// Restore daily count from session
+try{googleDailyCount=parseInt(sessionStorage.getItem('gdc')||'0');}catch(e){}
+
+
+function renderProds(prods){
+  const grid=document.getElementById('pgrid'),tb=document.getElementById('toolbar'),cnt=document.getElementById('tCount');
+  if(!prods.length){grid.innerHTML=`<div class="empty"><div class="empty-ic">😕</div><h3>${lang==='ar'?'لا نتائج':'No Results'}</h3></div>`;tb.style.display='none';return;}
+  tb.style.display='flex';cnt.textContent=lang==='ar'?`${prods.length} منتج`:`${prods.length} products`;
+  grid.innerHTML=prods.map((p,i)=>{
+    const pc=p.platform==='amazon'?'bp-a':p.platform==='aliexpress'?'bp-e':'bp-b';
+    const pl=p.platform==='amazon'?'Amazon':p.platform==='aliexpress'?'AliExpress':'AMZ+ALI';
+    const nm=lang==='ar'?(p.nameAr||p.name):p.name;
+    const ct=lang==='ar'?(p.categoryAr||p.category):p.category;
+    const st='★'.repeat(Math.floor(p.rating))+'☆'.repeat(5-Math.floor(p.rating));
+    const enc=encodeURIComponent(nm);
+    const safeAmz=p.amazonUrl.replace(/'/g,'%27');
+    const safeAli=p.aliUrl.replace(/'/g,'%27');
+    return`<div class="pcard" style="animation-delay:${i*55}ms" data-idx="${i}">
+      <div class="pimg" id="pimg-${i}">
+        <div class="img-sk" id="sk-${i}"></div>
+        <img id="img-${i}" alt="${p.name.replace(/"/g,'&quot;')}" crossorigin="anonymous"/>
+        <div class="pimg-fb" id="fb-${i}">${p.emoji}</div>
+        ${p.discount?`<div class="pbadge-disc">-${p.discount}%</div>`:''}
+        <div class="pbadge-plat ${pc}">${pl}</div>
+        <div class="pshare" style="z-index:4">
+          <button class="sh sh-wa" data-n="${enc}" data-u="${safeAmz}" data-p="wa" onclick="handleShare(this)" title="WhatsApp">💬</button>
+          <button class="sh sh-fb" data-n="${enc}" data-u="${safeAmz}" data-p="fb" onclick="handleShare(this)" title="Facebook">📘</button>
+          <button class="sh sh-ig" data-n="${enc}" data-u="${safeAmz}" data-p="ig" onclick="handleShare(this)" title="Instagram">📸</button>
+          <button class="sh sh-x"  data-n="${enc}" data-u="${safeAmz}" data-p="x"  onclick="handleShare(this)" title="X">✖</button>
+          <button class="sh sh-tk" data-n="${enc}" data-u="${safeAmz}" data-p="tk" onclick="handleShare(this)" title="TikTok">🎵</button>
+          <button class="sh sh-cp" data-n="${enc}" data-u="${safeAmz}" data-a="${safeAli}" onclick="handleSharePop(event,this)" title="More">⋯</button>
+        </div>
+      </div>
+      <div class="pbody">
+        <div class="pcat">${ct}</div>
+        <div class="pname">${p.name}</div>
+        <div class="pname-ar">${p.nameAr||''}</div>
+        <div class="pstars"><span class="stars">${st}</span><span class="rcount">(${(p.reviews||0).toLocaleString()})</span></div>
+        <div class="pprices"><span class="pprice">$${(p.priceUSD||0).toFixed(2)}</span>${p.oldPriceUSD?`<span class="pold">$${p.oldPriceUSD.toFixed(2)}</span>`:''}</div>
+        <div class="pbtns">
+          ${p.platform!=='aliexpress'?`<a class="pb pb-a" href="${safeAmz}" target="_blank" rel="noopener noreferrer">🟠 Amazon</a>`:'<span></span>'}
+          ${p.platform!=='amazon'?`<a class="pb pb-e" href="${safeAli}" target="_blank" rel="noopener noreferrer">🔴 AliExpress</a>`:'<span></span>'}
+          ${p.platform==='both'?`<a class="pb pb-a" href="${safeAmz}" target="_blank" rel="noopener noreferrer" style="grid-column:1">🟠 AMZ</a><a class="pb pb-e" href="${safeAli}" target="_blank" rel="noopener noreferrer">🔴 ALI</a>`:''}
+          <button class="pb pb-w" onclick="toast('🤍',lang==='ar'?'تمت الإضافة للمفضلة':'Added to wishlist')">🤍</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+
+  // Load real images after render
+  requestAnimationFrame(()=>{
+    prods.forEach((p,i)=>{
+      const img=document.getElementById('img-'+i);
+      const fb=document.getElementById('fb-'+i);
+      const sk=document.getElementById('sk-'+i);
+      if(img) loadProductImage(img,fb,sk,p.name);
+    });
+  });
+}
+
+function sort(by,btn){
+  document.querySelectorAll('.sort-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  let s=[...products];
+  if(by==='asc')s.sort((a,b)=>a.priceUSD-b.priceUSD);
+  else if(by==='desc')s.sort((a,b)=>b.priceUSD-a.priceUSD);
+  else if(by==='rat')s.sort((a,b)=>b.rating-a.rating);
+  renderProds(s);
+}
+
+// ══ CART ══
+function openCart(){document.getElementById('cartDrw').classList.add('open');document.getElementById('cartOvl').classList.add('open');}
+function closeCart(){document.getElementById('cartDrw').classList.remove('open');document.getElementById('cartOvl').classList.remove('open');}
+function renderCart(){
+  const list=document.getElementById('cartList'),n=document.getElementById('cartN');
+  n.textContent=cart.length;n.style.transform='scale(1.4)';setTimeout(()=>n.style.transform='',300);
+  if(!cart.length){list.innerHTML=`<div class="cart-empty-wrap"><div class="cart-empty-ic">🛒</div><div>${T[lang]['cart-empty']}</div></div>`;document.getElementById('cartTot').textContent='$0.00';return;}
+  document.getElementById('cartTot').textContent='$'+cart.reduce((s,i)=>s+i.p,0).toFixed(2);
+  list.innerHTML=cart.map((c,i)=>`<div class="cart-item"><div class="ci-em">${c.e}</div><div class="ci-info"><div class="ci-name">${c.n}</div><span class="ci-plat" style="background:${c.pl==='a'?'var(--amz)':'var(--ali)'};color:${c.pl==='a'?'#000':'#fff'}">${c.pl==='a'?'Amazon':'AliExpress'}</span></div><div class="ci-pr">$${c.p.toFixed(2)}</div><button class="ci-rm" onclick="cart.splice(${i},1);renderCart()">🗑</button></div>`).join('');
+}
+
+// ══ SHARE WRAPPERS (fixes XSS) ══
+function handleShare(btn){
+  const n=btn.dataset.n, u=btn.dataset.u, p=btn.dataset.p;
+  shareProd({stopPropagation:()=>{}},n,u,p);
+}
+function handleSharePop(e,btn){
+  openSharePop(e,btn.dataset.n,btn.dataset.u,btn.dataset.a||btn.dataset.u);
+}
+
+// ══ SHARE ══
+const SU={
+  wa:(n,u)=>`https://wa.me/?text=${encodeURIComponent('🛍️ '+decodeURIComponent(n)+'\n💰 '+u)}`,
+  fb:(n,u)=>`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(u)}`,
+  x:(n,u)=>`https://twitter.com/intent/tweet?text=${encodeURIComponent('🛍️ '+decodeURIComponent(n))}&url=${encodeURIComponent(u)}`,
+  ig:()=>'https://www.instagram.com/',
+  tk:()=>'https://www.tiktok.com/',
+  yt:()=>'https://www.youtube.com/',
+  tg:(n,u)=>`https://t.me/share/url?url=${encodeURIComponent(u)}&text=${encodeURIComponent(decodeURIComponent(n))}`,
+  em:(n,u)=>`mailto:?subject=${encodeURIComponent(decodeURIComponent(n))}&body=${encodeURIComponent(u)}`,
+};
+function shareProd(e,n,u,p){e.stopPropagation();const url=SU[p]?.(n,u);if(url)window.open(url,'_blank','width=600,height=400');toast('📤',lang==='ar'?'جارٍ المشاركة...':'Sharing...');}
+function shareStore(p){const u=SU[p]?.(encodeURIComponent('SOUQAI'),CFG.URL);if(u)window.open(u,'_blank','width=600,height=400');toast('📤',lang==='ar'?'جارٍ المشاركة...':'Sharing...');}
+
+function openSharePop(e,n,amz,ali){
+  e.stopPropagation();
+  const pop=document.getElementById('sharePop');
+  pop.style.top=Math.max(70,e.clientY-300+scrollY)+'px';
+  pop.style.left='50%';pop.style.transform='translateX(-50%)';
+  document.getElementById('spLink').value=amz;
+  const pls=[
+    {i:'💬',n:'WhatsApp',u:SU.wa(n,amz)},{i:'📘',n:'Facebook',u:SU.fb(n,amz)},
+    {i:'✖',n:'X',u:SU.x(n,amz)},{i:'✈️',n:'Telegram',u:SU.tg(n,amz)},
+    {i:'📧',n:'Email',u:SU.em(n,amz)},{i:'📸',n:'Instagram',u:'https://instagram.com/'},
+    {i:'🎵',n:'TikTok',u:'https://tiktok.com/'},{i:'▶️',n:'YouTube',u:'https://youtube.com/'},
+    {i:'📋',n:lang==='ar'?'نسخ':'Copy',u:'copy'},
+  ];
+  document.getElementById('spGrid').innerHTML=pls.map(p=>`<button class="sp-item" onclick="${p.u==='copy'?'copyLink()':("window.open('"+p.u+"','_blank','width=600,height=400')")}"><div class="sp-ic">${p.i}</div><div class="sp-nm">${p.n}</div></button>`).join('');
+  pop.classList.add('open');
+  setTimeout(()=>document.addEventListener('click',closeOnOut,{once:true}),100);
+}
+function closeOnOut(e){if(!document.getElementById('sharePop').contains(e.target))closeSharePop();}
+function closeSharePop(){document.getElementById('sharePop').classList.remove('open');}
+function copyLink(){navigator.clipboard.writeText(document.getElementById('spLink').value||CFG.URL).then(()=>toast('✅',lang==='ar'?'تم نسخ الرابط!':'Link copied!'));}
+
+// ══ LOGIN ══
+function openLogin(){document.getElementById('loginModal').classList.add('open');}
+function closeLogin(){document.getElementById('loginModal').classList.remove('open');}
+document.getElementById('loginModal').addEventListener('click',function(e){if(e.target===this)closeLogin();});
+function socialLogin(p){closeLogin();toast('👤',lang==='ar'?`الدخول بـ ${p}...`:`Signing in with ${p}...`);document.getElementById('loginTxt').textContent=lang==='ar'?'حسابي':'Account';}
+function emailLogin(){const e=document.getElementById('m-email').value;if(!e)return;closeLogin();toast('✅',lang==='ar'?'تم إرسال رابط التحقق':'Verification link sent!');}
+
+// ══ CONTACT FORM ══
+function sendContact(){toast('✅',lang==='ar'?'تم إرسال رسالتك! سنرد خلال 24 ساعة':'Message sent! We\'ll reply within 24h');}
+
+// ══ TOAST ══
+let toastTimer;
+function toast(ic,msg){
+  clearTimeout(toastTimer);
+  document.getElementById('toastIc').textContent=ic;
+  document.getElementById('toastMsg').textContent=msg;
+  document.getElementById('toastEl').classList.add('show');
+  toastTimer=setTimeout(()=>document.getElementById('toastEl').classList.remove('show'),3200);
+}
+
+// ══ UGC ══
+function likeUGC(btn){
+  const n=parseInt(btn.textContent.replace(/\D/g,''))||0;
+  btn.textContent='❤️ '+(n+1);
+  btn.style.color='var(--ali)';
+  btn.style.borderColor='var(--ali)';
+}
+const UGC=[
+  {e:'🎧',n:'Ahmed M.',pl:'📸 Instagram',ar:'وفرت 40$ على سماعات Sony! الموقع رائع',en:'Saved $40 on Sony headphones! Amazing!',s:5,l:234},
+  {e:'⌚',n:'Sarah K.',pl:'🎵 TikTok',ar:'أفضل موقع مقارنة أسعار 🔥',en:'Best price comparison site 🔥',s:5,l:891},
+  {e:'📱',n:'Omar R.',pl:'📘 Facebook',ar:'اشتريت هاتف بنص السعر! شكراً',en:'Bought a phone at half price!',s:5,l:156},
+  {e:'👗',n:'Layla H.',pl:'💬 WhatsApp',ar:'شاركت الموقع مع كل صديقاتي 😍',en:'Shared with all my friends 😍',s:4,l:78},
+  {e:'🏠',n:'Karim B.',pl:'✖ X',ar:'وجدت ديكور منزلي بسعر لا يصدق',en:'Found home decor at an unbelievable price',s:5,l:312},
+  {e:'🏋️',n:'Maya S.',pl:'▶️ YouTube',ar:'مراجعتي للموقع وصلت مليون مشاهدة!',en:'My review hit 1M views on YouTube!',s:5,l:5420},
+];
+function renderUGC(){
+  document.getElementById('ugcGrid').innerHTML=UGC.map((u,i)=>`
+    <div class="ugc" style="animation:fadeUp .35s ${i*70}ms both">
+      <div class="ugc-img">${u.e}</div>
+      <div class="ugc-body">
+        <div class="ugc-u"><div class="ugc-av">${u.n[0]}</div><div><div class="ugc-name">${u.n}</div><div class="ugc-plat">${u.pl}</div></div></div>
+        <div class="ugc-txt">${lang==='ar'?u.ar:u.en}</div>
+        <div class="ugc-stars">${'★'.repeat(u.s)}${'☆'.repeat(5-u.s)}</div>
+        <div class="ugc-acts">
+          <button class="ugc-btn like" onclick="likeUGC(this)">❤️ ${u.l}</button>
+          <button class="ugc-btn share" onclick="shareStore('wa')">📤 ${lang==='ar'?'شارك':'Share'}</button>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+// ══ FEATURED: BESTSELLER & CHEAPEST ══
+let featData={hot:[],cheap:[],new:[]};
+let currentFeatTab='hot';
+let maxPrice=50;
+
+const CATEGORIES=[
+  {q:'wireless earbuds',emoji:'🎧',ar:'سماعات لاسلكية'},
+  {q:'smartwatch fitness',emoji:'⌚',ar:'ساعة ذكية رياضية'},
+  {q:'phone case',emoji:'📱',ar:'غطاء هاتف'},
+  {q:'laptop backpack',emoji:'🎒',ar:'حقيبة لابتوب'},
+  {q:'led desk lamp',emoji:'💡',ar:'مصباح مكتبي LED'},
+  {q:'bluetooth speaker',emoji:'🔊',ar:'سماعة بلوتوث'},
+  {q:'gaming mouse',emoji:'🖱️',ar:'ماوس جيمينج'},
+  {q:'yoga mat',emoji:'🧘',ar:'حصيرة يوغا'},
+  {q:'kitchen gadget',emoji:'🍳',ar:'أداة مطبخ'},
+  {q:'portable charger',emoji:'🔋',ar:'شاحن محمول'},
+  {q:'sunglasses',emoji:'🕶️',ar:'نظارات شمسية'},
+  {q:'running shoes',emoji:'👟',ar:'حذاء رياضي'},
+];
+
+async function loadFeatured(){
+  document.getElementById('featLoad').classList.add('show');
+  ['hot-grid','cheap-grid','new-grid'].forEach(id=>document.getElementById(id).innerHTML='');
+
+  const sys=`You are a shopping data assistant. Generate product listings for an e-commerce comparison site.
+Respond ONLY with valid JSON, no markdown:
+{"hot":[...],"cheap":[...],"new":[...]}
+Each array has 8 products with this schema:
+{"emoji":"🎧","name":"Product Name","nameAr":"الاسم بالعربية","platform":"amazon or aliexpress or both","priceUSD":19.99,"oldPriceUSD":39.99,"discount":50,"rating":4.7,"reviews":15420,"sales":"15K+ sold","amazonUrl":"https://www.amazon.com/s?k=KEYWORDS","aliUrl":"https://www.aliexpress.com/wholesale?SearchText=KEYWORDS","isNew":false}
+Rules:
+- "hot" array: bestselling products, high reviews (5000+), high ratings (4.5+), popular categories (electronics, accessories, home)
+- "cheap" array: products under $15, great value, high discount (40%+), still good quality
+- "new" array: trending new products 2024-2025, innovative, mix of categories
+- Vary categories across all arrays
+- Use real searchable keywords in URLs`;
+
+  try{
+    const ctrl=new AbortController();
+    const tid=setTimeout(()=>ctrl.abort(),14000);
+    const res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${CFG.GEMINI_KEY}`,{
+      method:'POST',signal:ctrl.signal,
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({contents:[{parts:[{text:sys}]}],generationConfig:{temperature:0.9,maxOutputTokens:3000}})
+    });
+    clearTimeout(tid);
+    if(res.ok){
+      const d=await res.json();
+      const raw=(d.candidates?.[0]?.content?.parts?.[0]?.text||'').replace(/```json|```/g,'').trim();
+      if(raw){try{featData=JSON.parse(raw);}catch(e){featData=makeFeatFallback();}}
+      else featData=makeFeatFallback();
+    } else featData=makeFeatFallback();
+  }catch(e){featData=makeFeatFallback();}
+
+  document.getElementById('featLoad').classList.remove('show');
+  document.getElementById('hot-count').textContent=featData.hot?.length||8;
+  document.getElementById('cheap-count').textContent=featData.cheap?.length||8;
+  renderFeatGrid('hot-grid', featData.hot||[], 'hot');
+  renderFeatGrid('cheap-grid', featData.cheap||[], 'cheap');
+  renderFeatGrid('new-grid', featData.new||[], 'new');
+}
+
+function makeFeatFallback(){
+  const hot=[
+    {emoji:'🎧',name:'Sony WH-1000XM5 Headphones',nameAr:'سماعات سوني WH-1000XM5',platform:'both',priceUSD:278,oldPriceUSD:349,discount:20,rating:4.8,reviews:45231,sales:'45K+ sold',amazonUrl:aUrl('Sony WH-1000XM5'),aliUrl:eUrl('sony wh1000xm5')},
+    {emoji:'⌚',name:'Apple Watch Series 9',nameAr:'ساعة آبل الجيل 9',platform:'amazon',priceUSD:299,oldPriceUSD:399,discount:25,rating:4.9,reviews:38420,sales:'38K+ sold',amazonUrl:aUrl('Apple Watch Series 9'),aliUrl:eUrl('apple watch series 9')},
+    {emoji:'🔊',name:'JBL Flip 6 Bluetooth Speaker',nameAr:'سماعة JBL Flip 6',platform:'both',priceUSD:89,oldPriceUSD:129,discount:31,rating:4.7,reviews:29100,sales:'29K+ sold',amazonUrl:aUrl('JBL Flip 6'),aliUrl:eUrl('JBL flip 6')},
+    {emoji:'📱',name:'Samsung Galaxy S24 Case',nameAr:'غطاء سامسونج S24',platform:'aliexpress',priceUSD:12,oldPriceUSD:25,discount:52,rating:4.6,reviews:18700,sales:'18K+ sold',amazonUrl:aUrl('Samsung Galaxy S24 case'),aliUrl:eUrl('Samsung S24 case')},
+    {emoji:'🖱️',name:'Logitech MX Master 3S Mouse',nameAr:'ماوس لوجيتك MX Master 3S',platform:'amazon',priceUSD:79,oldPriceUSD:99,discount:20,rating:4.8,reviews:22400,sales:'22K+ sold',amazonUrl:aUrl('Logitech MX Master 3S'),aliUrl:eUrl('logitech mx master 3s')},
+    {emoji:'🔋',name:'Anker 20000mAh Power Bank',nameAr:'باور بنك أنكر 20000',platform:'both',priceUSD:45,oldPriceUSD:69,discount:35,rating:4.7,reviews:31500,sales:'31K+ sold',amazonUrl:aUrl('Anker 20000mah power bank'),aliUrl:eUrl('anker powerbank 20000')},
+    {emoji:'💡',name:'Philips Hue Smart Bulb',nameAr:'مصباح فيليبس ذكي',platform:'amazon',priceUSD:38,oldPriceUSD:54,discount:30,rating:4.6,reviews:15200,sales:'15K+ sold',amazonUrl:aUrl('Philips Hue smart bulb'),aliUrl:eUrl('philips hue bulb')},
+    {emoji:'🎒',name:'Laptop Backpack 15.6 inch',nameAr:'حقيبة لابتوب 15.6 بوصة',platform:'aliexpress',priceUSD:28,oldPriceUSD:49,discount:43,rating:4.5,reviews:19800,sales:'19K+ sold',amazonUrl:aUrl('laptop backpack 15.6'),aliUrl:eUrl('laptop backpack waterproof')},
+  ];
+  const cheap=[
+    {emoji:'📱',name:'Phone Stand Desk Holder',nameAr:'حامل هاتف للمكتب',platform:'aliexpress',priceUSD:3.99,oldPriceUSD:9.99,discount:60,rating:4.5,reviews:8200,sales:'8K+ sold',amazonUrl:aUrl('phone stand holder'),aliUrl:eUrl('phone stand desk')},
+    {emoji:'🔌',name:'USB-C Fast Charging Cable 2m',nameAr:'كابل شحن USB-C 2 متر',platform:'aliexpress',priceUSD:4.99,oldPriceUSD:12.99,discount:62,rating:4.6,reviews:12400,sales:'12K+ sold',amazonUrl:aUrl('usb-c fast charging cable'),aliUrl:eUrl('usb c cable fast charge')},
+    {emoji:'🖊️',name:'Stylus Pen for iPad',nameAr:'قلم ستايلس للآيباد',platform:'aliexpress',priceUSD:7.99,oldPriceUSD:19.99,discount:60,rating:4.4,reviews:5600,sales:'5K+ sold',amazonUrl:aUrl('stylus pen ipad'),aliUrl:eUrl('ipad stylus pen')},
+    {emoji:'🧴',name:'Phone Screen Cleaner Kit',nameAr:'مجموعة تنظيف شاشات',platform:'both',priceUSD:5.99,oldPriceUSD:14.99,discount:60,rating:4.7,reviews:9300,sales:'9K+ sold',amazonUrl:aUrl('screen cleaner kit'),aliUrl:eUrl('screen cleaning kit')},
+    {emoji:'🎮',name:'Phone Game Controller Grip',nameAr:'مقبض تحكم ألعاب للهاتف',platform:'aliexpress',priceUSD:9.99,oldPriceUSD:24.99,discount:60,rating:4.3,reviews:4100,sales:'4K+ sold',amazonUrl:aUrl('phone game controller'),aliUrl:eUrl('mobile game controller grip')},
+    {emoji:'🌙',name:'LED Strip Lights 5m',nameAr:'أضواء LED شريطية 5 متر',platform:'aliexpress',priceUSD:8.99,oldPriceUSD:19.99,discount:55,rating:4.5,reviews:16700,sales:'16K+ sold',amazonUrl:aUrl('led strip lights 5m'),aliUrl:eUrl('led strip lights rgb')},
+    {emoji:'🧲',name:'Magnetic Car Phone Mount',nameAr:'حامل هاتف للسيارة مغناطيسي',platform:'both',priceUSD:6.99,oldPriceUSD:15.99,discount:56,rating:4.4,reviews:7800,sales:'7K+ sold',amazonUrl:aUrl('magnetic car phone mount'),aliUrl:eUrl('car phone holder magnetic')},
+    {emoji:'🎧',name:'Wired Earphones with Mic',nameAr:'سماعات سلكية مع مايك',platform:'aliexpress',priceUSD:4.99,oldPriceUSD:12.99,discount:62,rating:4.3,reviews:11200,sales:'11K+ sold',amazonUrl:aUrl('wired earphones mic'),aliUrl:eUrl('wired earphone microphone')},
+  ];
+  const newP=[
+    {emoji:'🤖',name:'AI Smart Home Hub 2025',nameAr:'مركز المنزل الذكي 2025',platform:'amazon',priceUSD:49,oldPriceUSD:79,discount:38,rating:4.5,reviews:2100,sales:'New',amazonUrl:aUrl('smart home hub 2025'),aliUrl:eUrl('smart home hub wifi')},
+    {emoji:'👓',name:'AR Smart Glasses',nameAr:'نظارات ذكية AR',platform:'both',priceUSD:89,oldPriceUSD:149,discount:40,rating:4.2,reviews:890,sales:'New',amazonUrl:aUrl('AR smart glasses'),aliUrl:eUrl('smart glasses augmented reality')},
+    {emoji:'🎮',name:'Mini Retro Gaming Console',nameAr:'وحدة ألعاب كلاسيكية صغيرة',platform:'aliexpress',priceUSD:29,oldPriceUSD:49,discount:41,rating:4.4,reviews:3200,sales:'New',amazonUrl:aUrl('mini retro gaming console'),aliUrl:eUrl('mini game console retro')},
+    {emoji:'🌡️',name:'Smart Health Monitor Watch',nameAr:'ساعة مراقبة الصحة الذكية',platform:'both',priceUSD:39,oldPriceUSD:69,discount:43,rating:4.3,reviews:1800,sales:'New',amazonUrl:aUrl('smart health monitor watch'),aliUrl:eUrl('health monitor smartwatch')},
+    {emoji:'💪',name:'Portable Mini Projector 4K',nameAr:'بروجكتور صغير محمول 4K',platform:'amazon',priceUSD:69,oldPriceUSD:119,discount:42,rating:4.4,reviews:2400,sales:'New',amazonUrl:aUrl('mini projector 4k portable'),aliUrl:eUrl('mini projector 4k')},
+    {emoji:'🎤',name:'AI Voice Recorder Pen',nameAr:'قلم تسجيل صوتي بالذكاء الاصطناعي',platform:'aliexpress',priceUSD:34,oldPriceUSD:59,discount:42,rating:4.2,reviews:760,sales:'New',amazonUrl:aUrl('AI voice recorder pen'),aliUrl:eUrl('voice recorder pen ai')},
+    {emoji:'🏃',name:'Smart Fitness Jump Rope',nameAr:'حبل قفز ذكي للياقة',platform:'both',priceUSD:19,oldPriceUSD:34,discount:44,rating:4.5,reviews:1200,sales:'New',amazonUrl:aUrl('smart fitness jump rope'),aliUrl:eUrl('smart jump rope digital')},
+    {emoji:'☀️',name:'Solar Charging Backpack',nameAr:'حقيبة شحن شمسي',platform:'amazon',priceUSD:59,oldPriceUSD:99,discount:40,rating:4.3,reviews:980,sales:'New',amazonUrl:aUrl('solar charging backpack'),aliUrl:eUrl('solar panel backpack charging')},
+  ];
+  return{hot,cheap,new:newP};
+}
+
+function renderFeatGrid(gridId, items, type){
+  const grid=document.getElementById(gridId);
+  if(!items||!items.length){grid.innerHTML=`<div style="color:var(--mut);font-size:13px;padding:20px">${lang==='ar'?'لا توجد منتجات':'No products'}</div>`;return;}
+  grid.innerHTML=items.map((p,i)=>{
+    const isCheap=type==='cheap';
+    const nm=lang==='ar'?(p.nameAr||p.name):p.name;
+    const enc=encodeURIComponent(nm);
+    const rankLabel=i<3?['🥇','🥈','🥉'][i]:`#${i+1}`;
+    const rankClass=i===0?'rank-1':i===1?'rank-2':i===2?'rank-3':'rank-other';
+    return`<div class="mcard" style="animation-delay:${i*50}ms">
+      <div class="mcard-img" id="mimg-${gridId}-${i}">
+        <div class="mcard-sk" id="msk-${gridId}-${i}"></div>
+        <img id="mimg-el-${gridId}-${i}" alt="${p.name}"/>
+        <div class="mcard-fb" id="mfb-${gridId}-${i}">${p.emoji}</div>
+        ${isCheap?`<div class="cheap-badge">💰 ${lang==='ar'?'أرخص سعر':'Lowest Price'}</div>`:`<div class="rank-badge ${rankClass}">${rankLabel}</div>`}
+      </div>
+      <div class="mcard-body">
+        <div class="mcard-name">${nm}</div>
+        <div style="display:flex;align-items:baseline;gap:6px;margin:6px 0">
+          ${p.oldPriceUSD?`<span class="mcard-old">$${p.oldPriceUSD.toFixed(2)}</span>`:''}
+          <span class="mcard-price ${isCheap?'cheap':''}">$${p.priceUSD.toFixed(2)}</span>
+          ${p.discount?`<span class="mcard-save">-${p.discount}%</span>`:''}
+        </div>
+        ${p.sales?`<div style="font-size:10px;color:var(--mut);margin-bottom:7px">📦 ${p.sales}</div>`:''}
+        <div class="mcard-btns">
+          ${p.platform!=='aliexpress'?`<a class="mb mb-a" href="${p.amazonUrl}" target="_blank">🟠 Amazon</a>`:'<span></span>'}
+          ${p.platform!=='amazon'?`<a class="mb mb-e" href="${p.aliUrl}" target="_blank">🔴 AliExpress</a>`:'<span></span>'}
+          ${p.platform==='both'?`<a class="mb mb-a" href="${p.amazonUrl}" target="_blank">🟠 AMZ</a><a class="mb mb-e" href="${p.aliUrl}" target="_blank">🔴 ALI</a>`:''}
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+
+  // Load images
+  requestAnimationFrame(()=>{
+    items.forEach((p,i)=>{
+      const img=document.getElementById(`mimg-el-${gridId}-${i}`);
+      const fb=document.getElementById(`mfb-${gridId}-${i}`);
+      const sk=document.getElementById(`msk-${gridId}-${i}`);
+      if(img) loadMiniImage(img,fb,sk,p.name);
+    });
+  });
+}
+
+function loadMiniImage(imgEl,fbEl,skEl,name){
+  const url=getUnsplashUrl(name,300,240);
+  imgEl.src=url;
+  imgEl.onload=()=>{imgEl.classList.add('loaded');if(fbEl)fbEl.style.opacity='0';if(skEl)skEl.remove();};
+  imgEl.onerror=()=>{if(skEl)skEl.remove();};
+}
+
+function switchFeatTab(tab){
+  currentFeatTab=tab;
+  // Update tab styles
+  document.getElementById('tab-hot').className='feat-tab'+(tab==='hot'?' active-hot':'');
+  document.getElementById('tab-cheap').className='feat-tab'+(tab==='cheap'?' active-cheap':'');
+  document.getElementById('tab-new').className='feat-tab';
+  // Show/hide panels
+  ['hot','cheap','new'].forEach(t=>{
+    document.getElementById('panel-'+t).classList.toggle('show',t===tab);
+  });
+  // Show price filter only for cheap tab
+  document.getElementById('price-filter').style.display=tab==='cheap'?'flex':'none';
+}
+
+function filterByPrice(val){
+  document.getElementById('priceVal').textContent=val;
+  maxPrice=parseInt(val);
+  const filtered=(featData.cheap||[]).filter(p=>p.priceUSD<=maxPrice);
+  renderFeatGrid('cheap-grid',filtered,'cheap');
+}
+
+function setPrice(val,btn){
+  document.getElementById('priceRange').value=val;
+  document.getElementById('priceVal').textContent=val;
+  maxPrice=val;
+  document.querySelectorAll('.pf-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const filtered=(featData.cheap||[]).filter(p=>p.priceUSD<=maxPrice);
+  renderFeatGrid('cheap-grid',filtered,'cheap');
+}
+
+
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeCart();closeLogin();closeSharePop();}});
+document.getElementById('navInp').addEventListener('keydown',e=>{if(e.key==='Enter')navSearch();});
+
+// ══ AUTO-UPDATE SYSTEM ══
+const UPDATE_INTERVAL = 60 * 60 * 1000; // كل ساعة
+let nextUpdateIn = UPDATE_INTERVAL / 1000;
+let autoTimer = null, cdownTimer = null, errCount = 0, lastUpdate = null;
+
+function startAutoUpdate(){
+  nextUpdateIn = UPDATE_INTERVAL / 1000;
+  if(autoTimer) clearTimeout(autoTimer);
+  if(cdownTimer) clearInterval(cdownTimer);
+
+  cdownTimer = setInterval(()=>{
+    if(--nextUpdateIn < 0) nextUpdateIn = 0;
+    const m=Math.floor(nextUpdateIn/60), s=nextUpdateIn%60;
+    const el=document.getElementById('sb-countdown');
+    if(el) el.textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  },1000);
+
+  autoTimer = setTimeout(runAutoUpdate, UPDATE_INTERVAL);
+}
+
+async function runAutoUpdate(){
+  setStat('updating');
+  toast('🔄', lang==='ar'?'جارٍ تحديث البيانات...':'Updating data...');
+  let err=false;
+  try{ await loadFeatured(); }catch(e){ err=true; errCount++; }
+  const q=document.getElementById('aiInp').value.trim();
+  if(q){ try{ await runSearch(); }catch(e){ err=true; errCount++; } }
+  lastUpdate=new Date(); updateTS();
+  if(err){
+    setStat('error');
+    const el=document.getElementById('sb-errs'); if(el) el.style.display='flex';
+    const em=document.getElementById('sb-err-msg'); if(em) em.textContent=lang==='ar'?`خطأ — إعادة المحاولة خلال 10 دقائق`:`Error — retrying in 10min`;
+    setTimeout(runAutoUpdate, 10*60*1000);
+  } else {
+    errCount=0; setStat('ok');
+    const el=document.getElementById('sb-errs'); if(el) el.style.display='none';
+    toast('✅', lang==='ar'?'تم التحديث بنجاح! ✓':'Updated successfully! ✓');
+  }
+  startAutoUpdate();
+}
+
+function setStat(s){
+  const dot=document.getElementById('sb-dot'), txt=document.getElementById('sb-status');
+  if(!dot||!txt) return;
+  const map={ok:['sb-dot','✓ '+(lang==='ar'?'محدّث':'Updated')],updating:['sb-dot updating',lang==='ar'?'جارٍ التحديث...':'Updating...'],error:['sb-dot error',lang==='ar'?'خطأ في التحديث':'Update error']};
+  dot.className=map[s][0]; txt.textContent=map[s][1];
+}
+
+function updateTS(){
+  const el=document.getElementById('sb-lastupdate'); if(!el||!lastUpdate) return;
+  const d=Math.floor((new Date()-lastUpdate)/1000);
+  el.textContent=d<60?(lang==='ar'?'الآن':'Just now'):d<3600?(lang==='ar'?`منذ ${Math.floor(d/60)} دقيقة`:`${Math.floor(d/60)}m ago`):(lang==='ar'?`منذ ${Math.floor(d/3600)} ساعة`:`${Math.floor(d/3600)}h ago`);
+}
+
+async function manualRefresh(){
+  const btn=document.getElementById('sb-refresh-btn');
+  if(btn){btn.disabled=true; btn.textContent='⏳';}
+  await runAutoUpdate();
+  if(btn){btn.disabled=false; btn.textContent=lang==='ar'?'🔄 تحديث الآن':'🔄 Update Now';}
+}
+
+setInterval(updateTS, 60000);
+
+// ══ INIT ══
+applyLang();
+renderShowcase();
+loadFeatured().then(()=>{
+  lastUpdate=new Date();
+  setStat('ok');
+  updateTS();
+  startAutoUpdate();
+  toast('✅', lang==='ar'?'SOUQAI جاهز — يتحدث كل ساعة تلقائياً 🚀':'SOUQAI ready — auto-updates every hour 🚀');
+});
+
+</script>
+</body>
+</html>
